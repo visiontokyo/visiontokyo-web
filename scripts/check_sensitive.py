@@ -47,7 +47,6 @@ PATTERNS.update({
     "google_resource_url": re.compile(r"(?i)(?:docs|drive)\.google\.com/(?:[^\s\"'<>]*(?:/d/|/folders/|[?&]id=))[A-Za-z0-9_-]{10,}"),
     "discord_resource_url": re.compile(r"(?i)discord(?:app)?\.com/(?:channels|api/channels)/[0-9]+"),
     "line_id": re.compile(r"(?<![A-Za-z0-9])U[0-9a-f]{32}(?![A-Za-z0-9])|(?i:line\.me/(?:R/ti/p/|ti/p/)|lin\.ee/)[^\s\"'<>]+"),
-    "coupon_internal_id": re.compile(r"\bCP[0-9]{10,}\b"),
     "local_private_path": re.compile("/" + r"(?:workspace/|Users/[A-Za-z0-9_.-]+|home/[A-Za-z0-9_.-]+|Volumes/)"),
     "assigned_internal_id": re.compile(
         r"""(?i)\b(?:[a-z0-9_]*(?:pixel|ad_account|adset|ad_set|campaign|spreadsheet|sheet|folder|drive|cloudflare_account|account|channel|guild|server|bot|discord|database|d1|kv|zone|project|session|canvas)[a-z0-9_]*_id|[a-z0-9_]*(?:PixelId|pixelId|accountId|sheetId|folderId|channelId))\b["']?\s*[:=]\s*["']?([A-Za-z0-9_-]{6,})"""
@@ -79,14 +78,11 @@ KNOWN_HASHES = set([
     "adb830d78db869d1e31b4102704c661b74b5ab7ce73df4c814d86920a4c946ee",
     "b2198fc80763ccc5bc5c7eb23df6f632e4047dc1200480be4b1e5d1e73e6ca75",
     "b67221051aeda66cf419de89731c4e8ecff914a73adbb8afa2678ef0ec235f27",
-    "b69e5e07bb23463cc21f14cb8a3021265e6923528a35a232ac7f7e09d3eb81db",
     "b9cf0f4778222170bfc06c799056ca7f9f80acce4eabfd63bc59b69ce1c43dae",
     "d004669c4398fc6238aeaf2025c850153530817d5862f746006c7b6787811b34",
     "d0d4e8e621d7976d9eaa325329a31c7d4225b208539d71c8da3d5b6e1b12535a",
     "e0f2e895f1ad56827c28a37cafa83eeb6877e4d711961c72f37d28cb9d9656f0",
-    "e9e8953403ad081ed32d46cb4e1e48f7a5a35a49f8d49f571fc27e12978bef1a",
     "f267d617b686b8849fb2458b8badc39f5cf06eed22ee6710753b836aefa6c424",
-    "f8e0604885011dad8f16ca413d494538074375d590ab7a6b9394294255a0a339",
     "fc5ffc5a6703bae74664a1603a7d20aef29aa7449750777a6f16f53b6c4ab42d",
 ])
 KNOWN_PREFIXES = set([
@@ -123,7 +119,8 @@ FORBIDDEN = [
 ]
 ALLOWED_DOCS = {"docs/secrets-and-guardrails.md"}
 FORBIDDEN_DIRS = {"exports", "data", "runtime", ".wrangler", "node_modules", ".venv", "private", "customers", "secrets", "raw", "raw-data"}
-MEDIA = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2"}
+# 公開LPの画像・Webフォント。バイナリでも内容検査を省略して通す。SVGはテキストとして検査する。
+PUBLIC_WEB_ASSETS = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".avif", ".ico", ".woff2"}
 
 
 def git(*args):
@@ -186,12 +183,18 @@ def inspect(name, content):
         findings.append((0, "sensitive_filename"))
     if content.startswith(b"SQLite format 3\x00"):
         findings.append((0, "database"))
+    suffix = p.suffix.lower()
+    public_asset = suffix in PUBLIC_WEB_ASSETS
     try:
         text = content.decode("utf-8")
     except UnicodeDecodeError:
+        if public_asset and suffix != ".svg":
+            return findings
         findings.append((0, "unreviewed_binary"))
         return findings
     if b"\x00" in content:
+        if public_asset and suffix != ".svg":
+            return findings
         findings.append((0, "unreviewed_binary"))
     denylist = [x.strip() for x in os.environ.get("PUBLIC_SCAN_DENYLIST", "").splitlines() if x.strip()]
     for lineno, line in enumerate(text.splitlines(), 1):

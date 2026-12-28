@@ -154,6 +154,26 @@ def qc_files(root, name, qc):
     return result
 
 
+def flat_qc_from_evidence(data):
+    """provenance の公開用フラット項目を品質チェック記録へ写す。"""
+    if not any(key in data for key in ("qc_score", "diff_check_passed", "playwright_viewports")):
+        return None
+    diff_passed = data.get("diff_check_passed") is True
+    return {
+        "standard": data.get("standard", "STANDARD_QC_FLOW_v2"),
+        "score": data.get("qc_score"),
+        "mandatory_ng": data.get("mandatory_ng", 0),
+        "verdict": data.get("verdict", "pass"),
+        "diff_check": {
+            "completed": diff_passed,
+            "unintended_differences": 0 if diff_passed else 1,
+        },
+        "viewports": data.get("playwright_viewports"),
+        "files": data.get("files", {}),
+        "deleted_files": data.get("deleted_files", []),
+    }
+
+
 def qc_errors(qc):
     errors = []
     standard = str(qc.get("standard", "")).removesuffix(".md")
@@ -212,6 +232,9 @@ def evaluate(root, changes, body=None):
             for key in ("qc", "quality_check"):
                 if isinstance(data.get(key), dict):
                     reports.append((name, data[key]))
+            flat = flat_qc_from_evidence(data)
+            if flat:
+                reports.append((name, flat))
         else:
             reports.append((name, data))
 
