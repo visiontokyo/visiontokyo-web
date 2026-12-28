@@ -1,0 +1,236 @@
+
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import check_pr_quality as gate
+import check_sensitive as scanner
+import deploy
+import build
+
+
+class QualityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.page = "apps/lp/meta/index.html"
+        p = self.root / self.page
+        p.parent.mkdir(parents=True)
+        p.write_text("<html>synthetic</html>", encoding="utf-8")
+        self.digest = hashlib.sha256(p.read_bytes()).hexdigest()
+        self.qc = {
+            "standard": "STANDARD_QC_FLOW_v2",
+            "score": 80,
+            "mandatory_ng": 0,
+            "verdict": "pass",
+            "diff_check": {"completed": True, "unintended_differences": 0},
+            "viewports": ["390x844", "375x667"],
+            "files": {self.page: self.digest},
+        }
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, data):
+        p = self.root / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data), encoding="utf-8")
+        return name
+
+    def evidence(self, name="reviews/change/provenance.json"):
+        return self.write(name, {"model": "claude-opus", "files": {self.page: self.digest}})
+
+    def evaluate(self, changes, body=None):
+        return gate.evaluate(self.root, changes, body)[0]
+
+    def test_bootstrap_and_docs_only(self):
+        self.assertEqual(self.evaluate(["README.md", "scripts/build.py", "apps/lp/README.md"], body=""), [])
+
+    def test_page_change_requires_evidence(self):
+        self.assertTrue(self.evaluate([self.page]))
+
+    def test_provenance_json(self):
+        e = self.evidence()
+        q = self.write("reviews/change/qc.json", self.qc)
+        self.assertEqual(self.evaluate([self.page, e, q]), [])
+
+    def test_opus_audit_runs(self):
+        e = self.write("opus-change-audit.json", {"runs": [{
+            "model": "claude-opus-5-5", "exit_code": 0, "is_error": False,
+            "output_file": self.page, "output_sha256": self.digest,
+        }]})
+        q = self.write("qc-change.json", self.qc)
+        self.assertEqual(self.evaluate([self.page, e, q]), [])
+
+    def test_legacy_output_html_and_embedded_qc(self):
+        e = self.write("provenance.json", {
+            "model": "claude-opus", "output_html": self.page,
+            "output_sha256": self.digest, "qc": self.qc,
+        })
+        self.assertEqual(self.evaluate([self.page, e]), [])
+
+    def test_wrong_model_and_failed_run(self):
+        q = self.write("qc.json", self.qc)
+        for data in [
+            {"model": "other-model", "files": {self.page: self.digest}},
+            {"runs": [{"model": "claude-opus", "exit_code": 1, "output_file": self.page, "output_sha256": self.digest}]},
+        ]:
+            e = self.write("provenance.json", data)
+            self.assertTrue(self.evaluate([self.page, e, q]))
+
+    def test_qc_failures(self):
+        e = self.evidence()
+        variants = [
+            dict(self.qc, score=79),
+            dict(self.qc, mandatory_ng=1),
+            dict(self.qc, diff_check={"completed": False, "unintended_differences": 0}),
+            dict(self.qc, diff_check={"completed": True, "unintended_differences": 1}),
+            dict(self.qc, viewports=["390x844"]),
+            dict(self.qc, standard="other"),
+        ]
+        for qc in variants:
+            q = self.write("qc.json", qc)
+            self.assertTrue(gate.qc_errors(qc))
+            self.assertTrue(self.evaluate([self.page, e, q]))
+
+    def test_changed_after_review(self):
+        e = self.evidence()
+        q = self.write("qc.json", self.qc)
+        (self.root / self.page).write_text("changed", encoding="utf-8")
+        self.assertTrue(self.evaluate([self.page, e, q]))
+
+    def test_stale_evidence_not_in_diff(self):
+        self.evidence()
+        self.write("qc.json", self.qc)
+        self.assertTrue(self.evaluate([self.page]))
+
+    def test_pr_checkboxes(self):
+        e = self.evidence()
+        q = self.write("qc.json", self.qc)
+        self.assertTrue(self.evaluate([self.page, e, q], body=""))
+        body = "\n".join("- [x] " + label for label in gate.CHECKBOXES)
+        self.assertEqual(self.evaluate([self.page, e, q], body=body), [])
+        template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(encoding="utf-8")
+        for label in gate.CHECKBOXES:
+            self.assertIn("- [ ] " + label, template)
+
+    def test_deletion(self):
+        (self.root / self.page).unlink()
+        e = self.write("provenance.json", {"model": "claude-opus", "files": {}})
+        q = self.write("qc.json", dict(self.qc, files={}, deleted_files=[self.page]))
+        self.assertEqual(self.evaluate([self.page, e, q]), [])
+        self.assertTrue(self.evaluate([self.page]))
+
+    def test_git_diff_cli(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.root), *args], stderr=subprocess.DEVNULL).decode().strip()
+        git("init", "-b", "main")
+        git("config", "user.name", "test")
+        git("config", "user.email", "test" + "@" + "example.invalid")
+        git("add", ".")
+        git("commit", "-m", "base")
+        base = git("rev-parse", "HEAD")
+        (self.root / self.page).write_text("second", encoding="utf-8")
+        git("add", ".")
+        git("commit", "-m", "change")
+        self.assertEqual(gate.changed_files(self.root, base, "HEAD"), [self.page])
+
+
+class SafetyTests(unittest.TestCase):
+    def test_scanner_detects_sensitive_values(self):
+        samples = [
+            "act_" + "123456" + "789012",
+            "-----BEGIN " + "PRIVATE KEY-----",
+            "person" + "@" + "example.invalid",
+            "https://discord.com/api/" + "webhooks/" + "123/abc",
+            "https://docs.google.com/spreadsheets/" + "d/" + "abcdefghijklmnop",
+            "U" + "a" * 32,
+            '"sales_jpy": ' + "1234",
+            "090" + "1234" + "5678",
+        ]
+        for sample in samples:
+            with self.subTest(sample_type=samples.index(sample)):
+                self.assertTrue(scanner.inspect("sample.txt", sample.encode()))
+
+    def test_scanner_files_and_examples(self):
+        self.assertTrue(scanner.inspect(".env", b""))
+        self.assertTrue(scanner.inspect("image.png", b"\xff\xfe"))
+        self.assertFalse(scanner.inspect(".env.example", b"META_ADS_TOKEN=REPLACE_ME\n"))
+        self.assertTrue(scanner.inspect(".env.example", b"SOME_VALUE=actual\n"))
+
+    def test_deploy_disabled(self):
+        with mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(deploy, "request") as request:
+            for mode in ("preview", "production"):
+                with self.assertRaises(SystemExit):
+                    deploy.run_deploy(mode)
+            request.assert_not_called()
+
+    def test_protected_workers(self):
+        for protected in deploy.PROTECTED:
+            for mode in ("preview", "production"):
+                env = {
+                    "CF_PREVIEW_PAGES_PROJECT": protected if mode == "preview" else "sample-preview",
+                    "CF_PRODUCTION_PAGES_PROJECT": protected if mode == "production" else "sample-production",
+                    "CF_PREVIEW_APPROVED_PROJECT": protected,
+                    "CF_PRODUCTION_APPROVED_PROJECT": protected,
+                }
+                with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(deploy, "cf") as cf:
+                    with self.assertRaises(SystemExit):
+                        deploy.target(mode)
+                    cf.assert_not_called()
+
+    def test_existing_domain_or_binding_rejected(self):
+        env = {
+            "CF_PREVIEW_PAGES_PROJECT": "sample-preview",
+            "CF_PRODUCTION_PAGES_PROJECT": "sample-production",
+            "CF_PRODUCTION_APPROVED_PROJECT": "sample-production",
+        }
+        base = {"name": "sample-production", "subdomain": "sample-production.pages.dev",
+                "production_branch": "main", "domains": [], "deployment_configs": {}}
+        with mock.patch.dict(os.environ, env, clear=True):
+            with mock.patch.object(deploy, "cf", return_value=dict(base)):
+                self.assertEqual(deploy.target("production")[0], "sample-production")
+            for changed in [
+                dict(base, domains=["visiontokyo.jp"]),
+                dict(base, deployment_configs={"production": {"services": ["existing"]}}),
+                dict(base, source={"type": "github"}),
+            ]:
+                with mock.patch.object(deploy, "cf", return_value=changed):
+                    with self.assertRaises(SystemExit):
+                        deploy.target("production")
+
+    def test_preview_config_has_no_connections(self):
+        with mock.patch.dict(os.environ, {"ENABLE_LP_TRACKING": "true", "PUBLIC_HPB_URL": "https://example.invalid/"}):
+            config = build.public_config("preview")
+            self.assertFalse(config["trackingEnabled"])
+            self.assertEqual(config["hpbUrl"], "")
+
+    def test_production_build_rejects_placeholders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "web"
+            shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "dist", "__pycache__", ".pytest_cache"))
+            result = subprocess.run([sys.executable, "scripts/build.py", "--mode", "production"],
+                                    cwd=target, capture_output=True, text=True,
+                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("雛形", result.stderr + result.stdout)
+
+    def test_tracking_javascript(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node.jsが必要です")
+        result = subprocess.run([node, str(ROOT / "tests/test_tracking.js")], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

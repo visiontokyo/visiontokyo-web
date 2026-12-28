@@ -1,0 +1,123 @@
+name: web-preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 秘密情報・個人情報・内部IDの検査
+        run: python3 scripts/check_sensitive.py --history
+      - name: 構文チェック
+        run: |
+          python3 -m compileall -q scripts tests
+          node --check shared/tracking.js
+      - name: ワークフロー構文チェック
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python3 scripts/check_workflows.py
+      - name: プレビュー用ビルド
+        run: python3 scripts/build.py --mode preview --allow-empty
+      - name: テスト
+        run: python3 -m unittest discover -s tests -v
+      - name: 制作証跡・品質チェック
+        run: python3 scripts/check_pr_quality.py
+
+  preview-checks:
+    name: preview-checks
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      vars.ENABLE_PREVIEW_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 品質確認用プレビューの事前検査
+        run: |
+          python3 scripts/check_sensitive.py --history
+          python3 scripts/build.py --mode preview --allow-empty
+          python3 -m unittest discover -s tests -v
+
+  preview:
+    name: preview
+    needs: preview-checks
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      vars.ENABLE_PREVIEW_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: preview
+    permissions:
+      contents: read
+      issues: write
+    env:
+      DEPLOY_ENABLED: ${{ vars.ENABLE_PREVIEW_DEPLOY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PREVIEW_PAGES_PROJECT: ${{ vars.CF_PREVIEW_PAGES_PROJECT }}
+      CF_PRODUCTION_PAGES_PROJECT: ${{ vars.CF_PRODUCTION_PAGES_PROJECT }}
+      CF_PREVIEW_APPROVED_PROJECT: ${{ vars.CF_PREVIEW_APPROVED_PROJECT }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 再検査とビルド
+        run: python3 scripts/build.py --mode preview
+      - name: 分離されたプレビュー環境へデプロイ
+        id: deploy
+        run: python3 scripts/deploy.py preview
+      - name: PRへプレビューURLを投稿
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: python3 scripts/deploy.py comment
+
+  notice:
+    name: preview-notice
+    needs: validate
+    if: >-
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      vars.ENABLE_PREVIEW_DEPLOY != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: プレビュー未実施を記録
+        run: |
+          echo "::warning::プレビューのデプロイは無効、またはフォークからのPRです。PR本文に代替の確認資料を記載してください。"
+          echo "プレビュー未実施。docs/branch-and-deploy.md の初期設定を確認してください。" >> "$GITHUB_STEP_SUMMARY"

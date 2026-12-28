@@ -1,0 +1,82 @@
+name: web-production
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-production
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: validate
+    if: vars.ENABLE_PRODUCTION_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 秘密情報・個人情報の検査
+        run: python3 scripts/check_sensitive.py --history
+      - name: 構文チェック
+        run: python3 -m compileall -q scripts
+      - name: 制作証跡・品質チェック
+        run: python3 scripts/check_pr_quality.py --production
+
+  production:
+    name: production
+    needs: validate
+    if: vars.ENABLE_PRODUCTION_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      actions: read
+    env:
+      DEPLOY_ENABLED: ${{ vars.ENABLE_PRODUCTION_DEPLOY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PREVIEW_PAGES_PROJECT: ${{ vars.CF_PREVIEW_PAGES_PROJECT }}
+      CF_PRODUCTION_PAGES_PROJECT: ${{ vars.CF_PRODUCTION_PAGES_PROJECT }}
+      CF_PRODUCTION_APPROVED_PROJECT: ${{ vars.CF_PRODUCTION_APPROVED_PROJECT }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 本番用ビルド
+        env:
+          PUBLIC_LINE_HARNESS_URL: ${{ secrets.PUBLIC_LINE_HARNESS_URL }}
+          PUBLIC_HPB_URL: ${{ secrets.PUBLIC_HPB_URL }}
+          PUBLIC_LP_EVENTS_URL: ${{ secrets.PUBLIC_LP_EVENTS_URL }}
+          PUBLIC_HPB_COUPON_ID: ${{ secrets.PUBLIC_HPB_COUPON_ID }}
+          ENABLE_LP_TRACKING: ${{ vars.ENABLE_LP_TRACKING }}
+        run: python3 scripts/build.py --mode production
+      - name: 承認・上書き防止の確認、本番デプロイ、表示確認
+        id: deploy
+        run: python3 scripts/deploy.py production
+      - name: 失敗時の案内
+        if: failure()
+        run: echo "本番処理が失敗しました。docs/branch-and-deploy.md に従い、記録した直前のデプロイIDを確認してください。自動ロールバックは行いません。" >> "$GITHUB_STEP_SUMMARY"
