@@ -114,13 +114,13 @@ FORBIDDEN = [
     "*.db", "*.sqlite", "*.sqlite3", "*.db-journal", "*.db-wal", "*.db-shm",
     "*.csv", "*.tsv", "*.xlsx", "*.xls", "*.xlsm", "*.ods", "*.log",
     "*.p12", "*.pfx", "*.jks", "*.keystore", "*.zip", "*.tar", "*.gz", "*.7z",
-    "id_rsa*", "id_ed25519*", "*.sql", "*.bak", "*.ndjson", "*.jsonl", "*.mov", "*.mp4", "*.m4a", "*.wav",
+    "id_rsa*", "id_ed25519*", "*.sql", "*.bak", "*.ndjson", "*.jsonl", "*.mov", "*.m4a", "*.wav",
     "*secret*", "*token*", "*credential*",
 ]
 ALLOWED_DOCS = {"docs/secrets-and-guardrails.md"}
 FORBIDDEN_DIRS = {"exports", "data", "runtime", ".wrangler", "node_modules", ".venv", "private", "customers", "secrets", "raw", "raw-data"}
-# 公開LPの画像・Webフォント。バイナリでも内容検査を省略して通す。SVGはテキストとして検査する。
-PUBLIC_WEB_ASSETS = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".avif", ".ico", ".woff2"}
+# 公開LPの画像・動画・Webフォント。バイナリでも内容検査を省略して通す。SVGはテキストとして検査する。
+PUBLIC_WEB_ASSETS = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".avif", ".ico", ".woff2", ".mp4", ".webm"}
 
 
 def git(*args):
