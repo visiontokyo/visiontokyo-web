@@ -278,6 +278,9 @@ class SafetyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "web"
             shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "dist", "__pycache__", ".pytest_cache"))
+            # 公開LPが雛形でなくなった後も、残存プレースホルダで本番ビルドが止まることを検査する。
+            page = target / "apps" / "lp" / "index.html"
+            page.write_text(page.read_text(encoding="utf-8") + "\n<!-- 計測確認用の雛形です -->\n", encoding="utf-8")
             result = subprocess.run([sys.executable, "scripts/build.py", "--mode", "production"],
                                     cwd=target, capture_output=True, text=True,
                                     env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
