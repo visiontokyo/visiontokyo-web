@@ -188,8 +188,14 @@ class SafetyTests(unittest.TestCase):
         self.assertFalse(scanner.inspect("apps/lp/favicon.ico", b"\x00\x00\x01\x00"))
         self.assertFalse(scanner.inspect("apps/lp/font.woff2", b"wOF2\x00\x01"))
         self.assertFalse(scanner.inspect("apps/lp/hero.svg", b'<svg xmlns="http://www.w3.org/2000/svg"></svg>'))
+        self.assertFalse(scanner.inspect("public/qa/assets/clip.mp4", b"\x00\x00\x00\x18ftypmp42\x00\x00"))
+        self.assertFalse(scanner.inspect("public/qa/assets/clip.webm", b"\x1aE\xdf\xa3\x01\x00\x00\x00"))
         self.assertTrue(scanner.inspect("payload.bin", b"\xff\xfe"))
         self.assertTrue(scanner.inspect("secret.db", b"SQLite format 3\x00"))
+        self.assertTrue(scanner.inspect("clip.mov", b"\x00\x00\x00\x14ftypqt"))
+        self.assertTrue(scanner.inspect("notes.csv", b"name,phone\n"))
+        self.assertTrue(scanner.inspect("archive.zip", b"PK\x03\x04"))
+        self.assertTrue(scanner.inspect("app.log", b"ok\n"))
         self.assertFalse(scanner.inspect(".env.example", b"META_ADS_TOKEN=REPLACE_ME\n"))
         self.assertTrue(scanner.inspect(".env.example", b"SOME_VALUE=actual\n"))
 
@@ -283,6 +289,122 @@ class SafetyTests(unittest.TestCase):
         self.assertIsNotNone(node, "Node.jsが必要です")
         result = subprocess.run([node, str(ROOT / "tests/test_tracking.js")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class PublicAssetBuildTests(unittest.TestCase):
+    def copy_repo(self, tmp):
+        target = Path(tmp) / "web"
+        shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "dist", "__pycache__", ".pytest_cache"))
+        return target
+
+    def build(self, target):
+        return subprocess.run(
+            [sys.executable, "scripts/build.py", "--mode", "preview", "--allow-empty"],
+            cwd=target, capture_output=True, text=True,
+            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+        )
+
+    def test_public_files_copy_to_dist_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self.copy_repo(tmp)
+            assets = target / "public" / "qa" / "assets"
+            assets.mkdir(parents=True)
+            (assets / "foo.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42")
+            (assets / "foo.webm").write_bytes(b"\x1aE\xdf\xa3webm")
+            (assets / "poster.jpg").write_bytes(b"\xff\xd8\xff\xe0JFIF")
+            (target / "public" / "vt-quiz-measure.js").write_text("window.VT_QUIZ_MEASURE = true;\n", encoding="utf-8")
+            hidden = target / "public" / ".hidden"
+            hidden.mkdir()
+            (hidden / "skip.js").write_text("hidden", encoding="utf-8")
+            (target / "public" / "reviews").mkdir()
+            (target / "public" / "reviews" / "note.js").write_text("review", encoding="utf-8")
+            (target / "public" / "notes.txt").write_text("skip me", encoding="utf-8")
+            result = self.build(target)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            dist = target / "dist"
+            self.assertEqual((dist / "qa" / "assets" / "foo.mp4").read_bytes(), b"\x00\x00\x00\x18ftypmp42")
+            self.assertEqual((dist / "qa" / "assets" / "foo.webm").read_bytes(), b"\x1aE\xdf\xa3webm")
+            self.assertTrue((dist / "qa" / "assets" / "poster.jpg").is_file())
+            self.assertEqual((dist / "vt-quiz-measure.js").read_text(encoding="utf-8"), "window.VT_QUIZ_MEASURE = true;\n")
+            self.assertFalse((dist / ".hidden" / "skip.js").exists())
+            self.assertFalse((dist / "reviews" / "note.js").exists())
+            self.assertFalse((dist / "notes.txt").exists())
+            headers = (dist / "_headers").read_text(encoding="utf-8")
+            self.assertIn("media-src 'self'", headers)
+            self.assertTrue((dist / "index.html").is_file())
+            self.assertTrue((dist / "shared" / "tracking.js").is_file())
+
+    def test_preview_headers_allow_self_media(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self.copy_repo(tmp)
+            result = self.build(target)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            headers = (target / "dist" / "_headers").read_text(encoding="utf-8")
+            self.assertIn("Content-Security-Policy:", headers)
+            self.assertIn("media-src 'self'", headers)
+
+    def test_public_reserved_symlink_and_forbidden_are_rejected(self):
+        cases = [
+            ("index.html", "reserved file"),
+            ("_headers", "reserved headers"),
+            ("robots.txt", "reserved robots"),
+            ("shared/extra.js", "reserved shared"),
+            ("lp/extra.js", "reserved lp"),
+            ("official-site/extra.js", "reserved official"),
+            ("owned-media/extra.js", "reserved owned"),
+            ("yt/extra.js", "reserved yt"),
+        ]
+        for rel, label in cases:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                target = self.copy_repo(tmp)
+                path = target / "public" / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("clobber", encoding="utf-8")
+                result = self.build(target)
+                self.assertNotEqual(result.returncode, 0, label)
+                self.assertIn("予約済み", result.stderr + result.stdout)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self.copy_repo(tmp)
+            assets = target / "public" / "qa" / "assets"
+            assets.mkdir(parents=True)
+            real = assets / "real.mp4"
+            real.write_bytes(b"\x00\x00\x00\x18ftypmp42")
+            (assets / "link.mp4").symlink_to(real)
+            result = self.build(target)
+            self.assertNotEqual(result.returncode, 0)
+            combined = result.stderr + result.stdout
+            self.assertTrue("シンボリックリンク" in combined or "symlink" in combined)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self.copy_repo(tmp)
+            public = target / "public"
+            public.mkdir()
+            (public / "leak.csv").write_text("a,b\n", encoding="utf-8")
+            result = self.build(target)
+            self.assertNotEqual(result.returncode, 0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self.copy_repo(tmp)
+            public = target / "public"
+            public.mkdir()
+            (public / ".env").write_text("TOKEN=abc\n", encoding="utf-8")
+            result = self.build(target)
+            self.assertNotEqual(result.returncode, 0)
+
+    def test_scanner_allows_public_media_and_blocks_secrets(self):
+        self.assertFalse(scanner.inspect("public/qa/assets/after_loop_7s.mp4", b"\x00\x00\x00\x18ftypmp42"))
+        self.assertFalse(scanner.inspect("public/qa/assets/after_loop_7s.webm", b"\x1aE\xdf\xa3\x01"))
+        self.assertTrue(scanner.inspect("public/vt-quiz-measure.js", ("person" + "@" + "example.invalid").encode()))
+        self.assertTrue(scanner.inspect("public/qa/assets/clip.mp4", b"SQLite format 3\x00hidden"))
+        self.assertTrue(scanner.inspect(".env", b"SECRET=1\n"))
+        self.assertTrue(scanner.inspect("export.csv", b"sales\n"))
+        self.assertTrue(scanner.inspect("bundle.zip", b"PK"))
+        self.assertIn(".mp4", build.ALLOWED)
+        self.assertIn(".webm", build.ALLOWED)
+        self.assertNotIn("*.mp4", scanner.FORBIDDEN)
+        self.assertIn(".mp4", scanner.PUBLIC_WEB_ASSETS)
+        self.assertIn(".webm", scanner.PUBLIC_WEB_ASSETS)
 
 
 if __name__ == "__main__":

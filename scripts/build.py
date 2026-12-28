@@ -11,7 +11,44 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = {"lp": "LP", "official-site": "公式サイト", "owned-media": "オウンドメディア"}
-ALLOWED = {".html", ".css", ".js", ".mjs", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2", ".avif"}
+ALLOWED = {".html", ".css", ".js", ".mjs", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2", ".avif", ".mp4", ".webm"}
+RESERVED_ROOT_FILES = {"index.html", "_headers", "robots.txt"}
+RESERVED_ROOT_DIRS = {"shared", "lp", "official-site", "owned-media", "yt"}
+SKIP_DIRS = {"reviews", "evidence", "qc"}
+
+def is_reserved_public_path(rel):
+    posix = rel.as_posix()
+    if posix in RESERVED_ROOT_FILES:
+        return True
+    return bool(rel.parts) and rel.parts[0] in RESERVED_ROOT_DIRS
+
+
+def copy_public(out):
+    src = ROOT / "public"
+    if src.is_symlink():
+        raise SystemExit("シンボリックリンクは公開できません。")
+    if not src.is_dir():
+        return
+    for p in sorted(src.rglob("*")):
+        if p.is_symlink():
+            raise SystemExit("シンボリックリンクは公開できません。")
+        if not p.is_file():
+            continue
+        rel = p.relative_to(src)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        if any(part in SKIP_DIRS for part in rel.parts[:-1]):
+            continue
+        if is_reserved_public_path(rel):
+            raise SystemExit("予約済みの公開パスは上書きできません。")
+        if p.suffix.lower() not in ALLOWED:
+            continue
+        dest = out / rel
+        if dest.exists():
+            raise SystemExit("予約済みの公開パスは上書きできません。")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(p, dest)
+
 
 def public_config(mode):
     config = {"trackingEnabled": False, "lineBaseUrl": "", "hpbUrl": "", "eventsUrl": "", "couponId": ""}
@@ -59,7 +96,7 @@ def main():
             rel = p.relative_to(src)
             if any(part.startswith(".") for part in rel.parts):
                 continue
-            if any(part in {"reviews", "evidence", "qc"} for part in rel.parts[:-1]):
+            if any(part in SKIP_DIRS for part in rel.parts[:-1]):
                 continue
             if p.suffix.lower() not in ALLOWED:
                 continue
@@ -96,10 +133,11 @@ def main():
             "/*\n"
             "  X-Robots-Tag: noindex, nofollow\n"
             "  Referrer-Policy: no-referrer\n"
-            "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'\n",
+            "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'\n",
             encoding="utf-8",
         )
         (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    copy_public(out)
     print(f"ビルド対象: {len(present)} 件")
 
 if __name__ == "__main__":

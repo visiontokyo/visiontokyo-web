@@ -26,9 +26,8 @@ backup*/
 data/
 runtime/
 
-# お客様の素材
+# お客様の素材（公開LPの mp4 / webm は追跡する）
 *.mov
-*.mp4
 *.m4a
 *.wav
 
