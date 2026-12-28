@@ -11,44 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = {"lp": "LP", "official-site": "公式サイト", "owned-media": "オウンドメディア"}
-ALLOWED = {".html", ".css", ".js", ".mjs", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2", ".avif", ".mp4", ".webm"}
-RESERVED_ROOT_FILES = {"index.html", "_headers", "robots.txt"}
-RESERVED_ROOT_DIRS = {"shared", "lp", "official-site", "owned-media", "yt"}
-SKIP_DIRS = {"reviews", "evidence", "qc"}
-
-def is_reserved_public_path(rel):
-    posix = rel.as_posix()
-    if posix in RESERVED_ROOT_FILES:
-        return True
-    return bool(rel.parts) and rel.parts[0] in RESERVED_ROOT_DIRS
-
-
-def copy_public(out):
-    src = ROOT / "public"
-    if src.is_symlink():
-        raise SystemExit("シンボリックリンクは公開できません。")
-    if not src.is_dir():
-        return
-    for p in sorted(src.rglob("*")):
-        if p.is_symlink():
-            raise SystemExit("シンボリックリンクは公開できません。")
-        if not p.is_file():
-            continue
-        rel = p.relative_to(src)
-        if any(part.startswith(".") for part in rel.parts):
-            continue
-        if any(part in SKIP_DIRS for part in rel.parts[:-1]):
-            continue
-        if is_reserved_public_path(rel):
-            raise SystemExit("予約済みの公開パスは上書きできません。")
-        if p.suffix.lower() not in ALLOWED:
-            continue
-        dest = out / rel
-        if dest.exists():
-            raise SystemExit("予約済みの公開パスは上書きできません。")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(p, dest)
-
+ALLOWED = {".html", ".css", ".js", ".mjs", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2", ".avif"}
 
 def public_config(mode):
     config = {"trackingEnabled": False, "lineBaseUrl": "", "hpbUrl": "", "eventsUrl": "", "couponId": ""}
@@ -70,6 +33,19 @@ def public_config(mode):
     config["couponId"] = os.environ.get("PUBLIC_HPB_COUPON_ID", "").strip()
     config["trackingEnabled"] = os.environ.get("ENABLE_LP_TRACKING") == "true"
     return config
+
+
+def journal_config(mode):
+    """JOURNAL記事計測の設定（LP用の VT_CONFIG とは別ファイル）。
+
+    本番モードかつ ENABLE_JOURNAL_TRACKING=true のときだけ有効にする（送信先は計測側の既定値）。
+    プレビュー・未有効時は無効（＝送信しない）。
+    """
+    enabled = mode == "production" and os.environ.get("ENABLE_JOURNAL_TRACKING") == "true"
+    return (
+        "/* JOURNAL記事計測の設定（ビルド時に生成）。 */\n"
+        "window.VISION_JOURNAL_ENABLED = " + ("true" if enabled else "false") + ";\n"
+    )
 
 
 def main():
@@ -96,7 +72,7 @@ def main():
             rel = p.relative_to(src)
             if any(part.startswith(".") for part in rel.parts):
                 continue
-            if any(part in SKIP_DIRS for part in rel.parts[:-1]):
+            if any(part in {"reviews", "evidence", "qc"} for part in rel.parts[:-1]):
                 continue
             if p.suffix.lower() not in ALLOWED:
                 continue
@@ -116,8 +92,22 @@ def main():
     if tracking.is_symlink():
         raise SystemExit("シンボリックリンクは公開できません。")
     shutil.copyfile(tracking, shared_out / "tracking.js")
+    # JOURNAL記事のビュー単位計測（LP計測とは別ファイル）。存在する場合だけ公開する。
+    journal = ROOT / "shared" / "journal-measurement.js"
+    if journal.is_symlink():
+        raise SystemExit("シンボリックリンクは公開できません。")
+    if journal.is_file():
+        shutil.copyfile(journal, shared_out / "journal-measurement.js")
+    # オウンドメディアのサイトマップ（.xml は通常の公開対象外のため個別に扱う）。
+    sitemap = ROOT / "apps" / "owned-media" / "sitemap.xml"
+    if sitemap.is_symlink():
+        raise SystemExit("シンボリックリンクは公開できません。")
+    if sitemap.is_file():
+        (out / "owned-media").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(sitemap, out / "owned-media" / "sitemap.xml")
     config = json.dumps(public_config(args.mode), ensure_ascii=True).replace("<", "\\u003c")
     (shared_out / "config.js").write_text("window.VT_CONFIG = " + config + ";\n", encoding="utf-8")
+    (shared_out / "journal-config.js").write_text(journal_config(args.mode), encoding="utf-8")
 
     youtube = out / "lp" / "youtube"
     if youtube.is_dir():
@@ -133,11 +123,10 @@ def main():
             "/*\n"
             "  X-Robots-Tag: noindex, nofollow\n"
             "  Referrer-Policy: no-referrer\n"
-            "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'\n",
+            "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'\n",
             encoding="utf-8",
         )
         (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
-    copy_public(out)
     print(f"ビルド対象: {len(present)} 件")
 
 if __name__ == "__main__":
