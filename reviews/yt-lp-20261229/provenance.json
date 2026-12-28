@@ -1,0 +1,29 @@
+{
+  "generator": "claude-opus-5-5",
+  "run_tag": "opus-20261229-yt-lp",
+  "generated_at_jst": "2026-12-28T20:20:50+09:00",
+  "branch": "feat/lp-ab-yt-utm-20261229",
+  "hypothesis": "YouTube向け下LPで、診断結果に実HPBクーポン（新規限定・増田限定・ひゅう限定・ゆいと限定）と公式LINE相談を表示し、UTM4項目を引き継ぐと、YouTubeからのHPBクリックとLINE相談が増える。",
+  "files": {
+    "apps/lp/youtube/index.html": "2762d3e6cd766b85e049dd0a3c9993415c0bc53f20f0fcf5d7303f05d5a3b15a",
+    "apps/lp/youtube/hpb-coupon-images/CP00000010984537_original.jpg": "805018e97948097257a11b326856bb40eaebfc720721db6ece751bad2743996f",
+    "apps/lp/youtube/hpb-coupon-images/CP00000011029637_original.jpg": "1a44a721775e314bca736b09db72eac8d077166669987e9dd4a1b938ec7ff5c0",
+    "apps/lp/youtube/hpb-coupon-images/CP00000011198910_original.jpg": "9ea0f9fe81893904c2020e24d39d948149aa48873e8cb0c2480d02bcef89cc52",
+    "apps/lp/youtube/hpb-coupon-images/CP00000011498303_original.jpg": "4c7f61a56b1a3f3faa2353eb98f9c61697321a8f990fe83f15bfe07602824b9e",
+    "apps/lp/youtube/hpb-coupon-images/CP00000011500377_original.jpg": "b1f79c6abb5ba353d2bbac9ead4292d546388ea59f3f110f54b55b9358a2f26c",
+    "apps/lp/youtube/qa/assets/after_poster_7s.jpg": "76615476e930f8901a0010d7ca9286d0f9b513716daf94951e7349a757b1f499",
+    "apps/lp/youtube/qa/assets/lp-a-kuse-b3-poster.jpg": "4c32c1b7cf1bcfc4d9e604946bd5f2d659021b9ec7436bed86f32dfffd08f048",
+    "apps/lp/youtube/qa/assets/split-kuse-before.jpg": "ede4d965cc0e2391aea2aa1c31b926172583e9e63c03cee9723a7960bd00372f",
+    "apps/lp/youtube/qa/assets/v4-result-bleach.jpg": "c0649a8f09927e09ddd4438ac73f5f89751dc15407feb6df70eebcf9756c8458",
+    "apps/lp/youtube/qa/assets/v4-result-kuse.jpg": "06c2879d16c06bbb7c89222d764b9b765bcf2112594ced970d55d29222810778",
+    "apps/lp/youtube/qa/assets/v4-sns-1.jpg": "e637cf3d8c4a694db000835b33b10a18a8a9b7a82e849420d0f5d8959e61f8c9",
+    "apps/lp/youtube/qa/assets/v4-sns-2.jpg": "30d3541bb90163198584a2eda9b812458d5bec43fe00a644e5919b6e191429c1"
+  },
+  "grok_manual_edits": 0,
+  "playwright_viewports": [
+    "390x844",
+    "375x667"
+  ],
+  "qc_score": 96,
+  "diff_check_passed": true
+}
