@@ -1,0 +1,17 @@
+{
+  "generator": "claude-opus-5-5",
+  "run_tag": "opus-20261229-hypo-a",
+  "generated_at_jst": "2026-12-28T20:14:09+09:00",
+  "branch": "feat/lp-ab-hypo-a-20261229",
+  "hypothesis": "12/29年末年始LPのファーストビュー直下に、STEP 1 / 4付きの診断Q1を配置し、1タップで診断を開始できるようにすると、診断開始率とHPBクリック率が上がる。",
+  "files": {
+    "apps/lp/meta/index.html": "25c2aebe0f6bbfb6b5ba3920b3e1cceaea343f4e90b27f0250e6a53d19759fa3"
+  },
+  "grok_manual_edits": 0,
+  "playwright_viewports": [
+    "390x844",
+    "375x667"
+  ],
+  "qc_score": 96,
+  "diff_check_passed": true
+}
