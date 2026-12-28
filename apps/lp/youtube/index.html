@@ -1,20 +1,623 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>VISION TOKYO | YouTube下LP（準備中）</title>
+<meta name="robots" content="noindex">
+<meta name="vt-lp-variant" content="YT_LP_V1">
+<title>アイロンいらずのサラサラ髪へ｜VISION TOKYO</title>
+<style>
+:root{--ff:"M PLUS 1p","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;--ink:#30262b;--rose:#b04d6c;--rose-d:#8e3553;--rose-l:#c9607f;--blush:#fde9ef;--line:#f0dce4;--grey:#6f6469;--bg:#fff8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:var(--ff);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a,button{-webkit-tap-highlight-color:transparent}
+.wrap{width:100%;max-width:480px;margin:0 auto;background:var(--bg)}
+.screen{display:none;width:100%}
+.screen.is-on{display:block}
+h1,h2,h3,.h{text-align:center}
+
+/* ===== ファーストビュー（12/29 LP準拠） ===== */
+.hx{position:relative;width:100%;height:clamp(280px,calc(100vh - 370px),476px);height:clamp(280px,calc(100dvh - 370px),476px);overflow:hidden;background:#222}
+.ba-split{display:flex;height:100%;gap:3px;background:#222}
+.ba-col{flex:1;min-width:0;height:100%;overflow:hidden;position:relative;background:#1a1a1a}
+.ba-col img{position:absolute;left:50%;max-width:none;height:auto}
+.ba-before img{width:331px;top:0;transform:translateX(calc(-50% - 18px))}
+.ba-after img{width:400px;top:-159px;transform:translateX(-50%)}
+.hx-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.37) 0,rgba(0,0,0,.1) 129px,rgba(0,0,0,0) 252px,rgba(0,0,0,.35) 100%)}
+.hx-catch{position:absolute;left:12px;right:12px;top:11px;z-index:4;text-align:center}
+.hx-catch h1{font-size:33px;line-height:1.25;font-weight:900;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}
+.hx-catch h1 em{display:block;font-style:normal;font-size:32px;color:#ffd1de;white-space:nowrap}
+.lab2{position:absolute;z-index:4;top:min(166px,48%);background:rgba(58,47,53,.8);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;border-radius:999px;padding:2px 10px}
+.lab2.l{left:12px}.lab2.r{left:calc(50% + 13px)}
+.same{position:absolute;z-index:4;left:50%;bottom:40px;transform:translateX(-50%);background:#fff;color:var(--rose);font-size:15px;font-weight:800;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.kbn{position:absolute;z-index:4;right:8px;bottom:8px;font-size:10px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px;pointer-events:none}
+
+/* 年末年始の予約期限（広告限定特典は表示しない） */
+.dl{margin:12px 14px 0;padding:8px 10px;background:#fff;border:1.5px solid var(--rose);border-radius:14px;text-align:center}
+.dl-k{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--rose);border-radius:999px;padding:1px 12px}
+.dl-d{margin-top:3px;font-size:18px;font-weight:900;line-height:1.3;color:var(--rose-d)}
+.dl-s{font-size:12px;font-weight:700;color:var(--grey)}
+.dl-s span{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 診断入口（Q1） */
+.q1box{margin:12px 14px 0;padding:10px 12px 12px;background:#fff;border:2px solid #d06a8a;border-radius:16px;box-shadow:0 8px 20px rgba(201,96,127,.18);text-align:center}
+.q1box .k{font-size:12px;font-weight:900;color:#a3405f}
+.q1box .q{margin:2px 0 8px;font-size:17px;font-weight:900}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v4o{min-height:46px;border-radius:12px;border:none;background:linear-gradient(180deg,#fff,#fdeef3);box-shadow:0 2px 0 #f0cbd8,0 0 0 1.5px #f0cbd8 inset;font-size:min(14px,3.6vw);font-weight:900;color:var(--ink);cursor:pointer;padding:4px 2px}
+.v4o:active,.v4o.on{background:#fbdbe5;box-shadow:0 0 0 2px var(--rose) inset}
+.sublink{display:block;width:max-content;max-width:100%;margin:0 auto;padding:10px 8px 2px;text-align:center;font-size:12.5px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+
+/* 公式LINE相談（主CTAより控えめ） */
+.line-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:260px;height:40px;margin:10px auto 0;border:1.5px solid #3fb96b;border-radius:20px;background:#fff;color:#04783a;font-size:14px;font-weight:700;text-decoration:none}
+.line-btn i{font-style:normal;font-size:10px;font-weight:900;line-height:1;color:#fff;background:#06c755;border-radius:5px;padding:3px 4px}
+.line-note{margin-top:4px;text-align:center;font-size:10.5px;color:var(--grey)}
+
+/* セクション */
+.sc{padding:26px 16px 4px}
+.sc .h{font-size:20px;font-weight:800;line-height:1.35;margin-bottom:10px}
+.sc .h small{display:block;font-size:12px;font-weight:800;color:var(--rose);letter-spacing:.06em}
+.pic{position:relative;overflow:hidden;border-radius:18px;background:#eee}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic45{aspect-ratio:4/5}
+.vnote{margin-top:4px;text-align:right;font-size:10px;color:var(--grey)}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vg .pic{aspect-ratio:9/16;border-radius:12px;background:#2a2428}
+.vg .pic img{object-fit:contain}
+.vg .cap{margin-top:4px;text-align:center;font-size:12px;font-weight:800}
+.score{text-align:center;font-size:40px;font-weight:900;color:var(--rose);line-height:1.1}
+.score small{display:block;font-size:12px;font-weight:700;color:var(--grey)}
+.say{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.6;text-align:center}
+.say small{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--grey)}
+.src{margin-top:6px;text-align:center;font-size:10.5px;color:var(--grey)}
+.again{margin-top:26px;padding:22px 14px 8px;background:linear-gradient(180deg,var(--bg),var(--blush))}
+.again .dl{margin:0 0 12px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:10px 12px;border:none;border-radius:999px;background:linear-gradient(180deg,#c9607f,#b04d6c);box-shadow:0 8px 20px rgba(176,77,108,.28);color:#fff;font-size:17px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.foot{padding:16px 16px 28px;text-align:center;font-size:11px;color:var(--grey)}
+
+/* ===== 診断 Q1〜Q4 ===== */
+.qs{min-height:100vh;min-height:100dvh;display:none;flex-direction:column;background:#fffafb}
+.qs.is-on{display:flex}
+.qtop{padding:16px 20px 0}
+.qnav{display:flex;align-items:center;justify-content:space-between}
+.qnav button{border:none;background:none;font-size:22px;line-height:1;color:var(--grey);padding:6px 10px;cursor:pointer}
+.qnav .n{font-size:15px;font-weight:800;color:var(--rose);background:var(--blush);border-radius:999px;padding:2px 14px}
+.prog{display:flex;gap:5px;margin-top:12px}
+.prog i{flex:1;height:6px;border-radius:9px;background:#f4e6eb}
+.prog i.on{background:var(--rose-l)}
+.qbody{flex:1;padding:24px 20px 0}
+.qbody .q{font-size:25px;font-weight:800;line-height:1.35;margin-bottom:18px;text-align:center}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:8px 18px;background:#fff;border:2px solid var(--line);border-radius:22px;font-size:17px;font-weight:800;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(176,77,108,.05)}
+.opt .ring{flex:none;position:relative;width:24px;height:24px;margin-left:auto;border-radius:50%;border:2px solid #e8d4dc;background:#fff}
+.opt.soft{background:#fbf6f8;color:#6d6269;box-shadow:none}
+.opt.sel{background:var(--blush);border-color:var(--rose)}
+.opt.sel .ring{background:var(--rose);border-color:var(--rose)}
+.opt.sel .ring:after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 22px;font-size:12px}
+.qfoot button,.qfoot a{border:none;background:none;color:#8f8389;text-decoration:underline;text-underline-offset:3px;font-size:12px;cursor:pointer;padding:6px 0}
+.loading{min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px;background:linear-gradient(170deg,#fffafb,var(--blush));text-align:center}
+.loading.is-on{display:flex}
+.orb{width:120px;height:120px;margin-bottom:24px;border-radius:50%;background:conic-gradient(from 200deg,#c9607f 0 72%,#f6dfe7 72% 100%);display:flex;align-items:center;justify-content:center}
+.orb div{width:98px;height:98px;border-radius:50%;background:#fffafb}
+.loading p{font-size:21px;font-weight:800;line-height:1.5}
+
+/* ===== 診断結果（仮説Bハイブリッドv6） ===== */
+.ab-result{width:100%;max-width:390px;margin:0 auto;padding:12px 10px 24px;text-align:center}
+.ab-head{display:flex;align-items:center;justify-content:center;min-height:32px;margin:0 0 10px}
+.ab-thanks{font-size:19px;font-weight:800;line-height:30px}
+.ab-main{background:#fff;border:2px solid var(--rose);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(110,50,75,.10)}
+.ab-main .pic{width:358px;max-width:100%;aspect-ratio:3/4;margin:0 auto}
+.ab-main-body{padding:16px 4px}
+.ab-main h2{font-size:min(24px,6.2vw);line-height:1.35;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+.nb{display:inline-block;white-space:nowrap}
+.ab-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:10px 0 6px;line-height:1.2;white-space:nowrap}
+.ab-price s{font-size:20px;font-weight:700;color:#65565c;text-decoration-thickness:2px;text-decoration-color:#8c3d55}
+.ab-price>span{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:#a94465}
+.ab-cond{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--rose-d)}
+.ab-warn{margin:-8px 0 14px;font-size:13px;font-weight:700;color:#7a3a4e}
+.ab-primary{display:flex;align-items:center;justify-content:center;height:50px;margin:0 8px;border-radius:30px;background:var(--rose);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+.ab-other-title{font-size:19px;line-height:1.3;font-weight:800;margin:24px 0 10px}
+.cp-list{display:flex;flex-direction:column;gap:10px}
+.cp{position:relative;display:flex;align-items:flex-start;gap:12px;padding:10px;background:#fff;border:1px solid #e6d6dc;border-radius:12px;color:var(--ink);text-decoration:none;text-align:left}
+.cp-img{flex:none;width:92px;height:123px;border-radius:8px;object-fit:cover;object-position:50% 40%;background:#eee}
+.cp-info{flex:1;min-width:0;padding-top:2px}
+.cp-name{padding-right:54px;font-size:16px;line-height:1.4;font-weight:800;text-align:center;word-break:keep-all}
+.cp-price{margin-top:8px;font-size:23px;line-height:1.15;font-weight:800;color:#93394f;white-space:nowrap}
+.cp-cond{margin-top:4px;font-size:13px;line-height:1.4;font-weight:600;color:#5f5157}
+.cp-note{margin-top:6px;font-size:12.5px;line-height:1.4;font-weight:700;color:#7a3a4e}
+.cp-pill{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;width:46px;height:28px;border:1px solid #d6bfc8;border-radius:14px;background:#fff;color:var(--rose-d);font-size:13px;font-weight:700}
+.ab-edit-row{margin-top:20px;text-align:center}
+.ab-edit{border:none;background:none;padding:6px 10px;font-size:13px;color:#65565c;text-decoration:underline;cursor:pointer}
+.ab-footer-note{margin:12px 4px 0;text-align:center;color:#7e7378;font-size:11.5px;line-height:1.65}
+[hidden]{display:none!important}
+</style>
 </head>
-<body data-channel="youtube" data-experiment="youtube-lp-test-1">
-<main>
-<h1>YouTube下LP（準備中）</h1>
-<p>計測確認用の雛形です。公開用のページはClaude Opusで制作します。</p>
-<a data-cta="hpb" aria-disabled="true">予約する</a>
-<a data-cta="line" aria-disabled="true">LINEで相談する</a>
-<button type="button" data-cta="diagnosis">診断を始める</button>
+<body>
+<div class="wrap">
+
+<!-- ===================== 初回画面：ファーストビュー＋診断入口 ===================== -->
+<main class="screen is-on" id="screen-hero" data-screen="hero">
+ <div class="hx">
+  <div class="ba-split">
+   <div class="ba-col ba-before"><img src="qa/assets/split-kuse-before.jpg" alt="施術前" width="720" height="1080"></div>
+   <div class="ba-col ba-after"><img src="qa/assets/after_poster_7s.jpg" alt="施術後" width="720" height="1280"></div>
+  </div>
+  <div class="hx-shade"></div>
+  <div class="hx-catch"><h1>アイロンいらずの<em>サラサラ髪へ</em></h1></div>
+  <span class="lab2 l">BEFORE</span><span class="lab2 r">AFTER</span>
+  <span class="same">乾かしただけの仕上がり例</span>
+  <span class="kbn">※仕上がりには個人差があります</span>
+ </div>
+
+ <div class="dl" data-deadline>
+  <span class="dl-k">年末年始の予約期限</span>
+  <p class="dl-d">1月7日（木）23:59まで</p>
+  <p class="dl-s">縮毛矯正クーポン｜あと <span data-cd>—</span></p>
+ </div>
+
+ <div class="q1box" id="quiz-entry">
+  <p class="k">4問・30秒であなたに合うクーポンがわかる</p>
+  <p class="q">Q1. いちばん気になるのは？</p>
+  <div class="g2">
+   <button type="button" class="v4o" data-hero-q1="kuse">くせ・広がり</button>
+   <button type="button" class="v4o" data-hero-q1="pasa">パサつき・ツヤ不足</button>
+   <button type="button" class="v4o" data-hero-q1="bleach_texture">ブリーチ後の手触り</button>
+   <button type="button" class="v4o" data-hero-q1="unknown">まだ分からない</button>
+  </div>
+ </div>
+ <a class="sublink" data-coupon-id="CP00000011498303" data-placement="hero_direct" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">診断せずにクーポンで予約する</a>
+ <a class="line-btn" data-line-cta data-placement="hero_line" href="https://vision-tokyo-line-harness.proud-pine-5fbd.workers.dev/r/youtube?ref=youtube"><i>LINE</i>公式LINEで相談する</a>
+
+ <section class="sc" id="sec-kuse">
+  <h2 class="h"><small>くせが強い方の施術例</small>強いくせも、<span class="nb">手で乾かすだけの髪へ。</span></h2>
+  <div class="pic pic45"><img src="qa/assets/lp-a-kuse-b3-poster.jpg" alt="くせが強い方の縮毛矯正の施術例" loading="lazy"></div>
+  <p class="vnote">※仕上がりには個人差があります</p>
+ </section>
+
+ <section class="sc" id="sec-sns">
+  <h2 class="h"><small>SNS総フォロワー20万人以上</small>SNSで話題の仕上がり</h2>
+  <div class="vg">
+   <div><div class="pic"><img src="qa/assets/v4-sns-1.jpg" alt="フランス人ロングの仕上がり" loading="lazy"></div><p class="cap">フランス人ロング</p></div>
+   <div><div class="pic"><img src="qa/assets/v4-sns-2.jpg" alt="乾かしただけの仕上がり" loading="lazy"></div><p class="cap">乾かしただけ</p></div>
+  </div>
+  <p class="vnote">フォロワー数は2026年12月時点。※仕上がりには個人差があります</p>
+ </section>
+
+ <section class="sc" id="sec-voice">
+  <h2 class="h"><small>お客様の声</small>渋谷でツヤ髪になれる<br>縮毛矯正サロン</h2>
+  <p class="score">★4.93<small>ホットペッパー口コミ</small></p>
+  <p class="say">汗をかいてもうねらなくて<br>ちゅるちゅるで超快適です！！！<small>20代前半のお客様｜縮毛矯正 / トリートメント</small></p>
+  <p class="say">髪質改善したら艶の出方が桁違いで、<br>自分の髪じゃないみたいに<br>ツルツルになりました。<small>20代後半のお客様｜縮毛矯正リタッチ＋髪質改善</small></p>
+  <p class="src">出典：HOT PEPPER Beauty 口コミ（抜粋）。個人の感想です。</p>
+ </section>
+
+ <section class="again" id="sec-again">
+  <div class="dl" data-deadline>
+   <span class="dl-k">年末年始の予約期限</span>
+   <p class="dl-d">1月7日（木）23:59まで</p>
+   <p class="dl-s">縮毛矯正クーポン｜あと <span data-cd>—</span></p>
+  </div>
+  <button type="button" class="cta" data-start-quiz>4問でおすすめを見る</button>
+  <a class="sublink" data-coupon-id="CP00000011498303" data-placement="bottom_direct" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">診断せずにクーポンで予約する</a>
+ </section>
+ <p class="foot">VISION TOKYO（渋谷）</p>
 </main>
-<script src="/shared/config.js"></script>
-<script src="/shared/tracking.js"></script>
+
+<!-- ===================== 診断 Q1〜Q4（分岐は12/29 LPのまま） ===================== -->
+<section class="qs" id="screen-q1" data-screen="q1">
+ <div class="qtop"><div class="qnav"><button type="button" class="back" aria-label="戻る">‹</button><span class="n">1/4</span><button type="button" class="close" aria-label="閉じる">✕</button></div><div class="prog"><i class="on"></i><i></i><i></i><i></i></div></div>
+ <div class="qbody"><h2 class="q">いちばん気になるのは？</h2><div class="opts">
+  <button type="button" class="opt" data-code="kuse"><span>くせ・広がり</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="pasa"><span>パサつき・ツヤ不足</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="bleach_texture"><span>カラー・ブリーチ後の手触り</span><span class="ring"></span></button>
+  <button type="button" class="opt soft" data-code="unknown"><span>まだ分からない</span><span class="ring"></span></button>
+ </div></div>
+ <div class="qfoot"><button type="button" class="skip">スキップ</button><a data-coupon-id="CP00000011498303" data-placement="q1_exit" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">やめて予約へ</a></div>
+</section>
+<section class="qs" id="screen-q2" data-screen="q2">
+ <div class="qtop"><div class="qnav"><button type="button" class="back" aria-label="戻る">‹</button><span class="n">2/4</span><button type="button" class="close" aria-label="閉じる">✕</button></div><div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+ <div class="qbody"><h2 class="q">今の髪は？</h2><div class="opts">
+  <button type="button" class="opt" data-code="natural_kuse"><span>地毛のくせが気になる</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="color"><span>カラーあり（ブリーチなし）</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="bleach"><span>ブリーチ・ハイトーン</span><span class="ring"></span></button>
+  <button type="button" class="opt soft" data-code="unknown"><span>分からない</span><span class="ring"></span></button>
+ </div></div>
+ <div class="qfoot"><button type="button" class="skip">スキップ</button><a data-coupon-id="CP00000011498303" data-placement="q2_exit" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">やめて予約へ</a></div>
+</section>
+<section class="qs" id="screen-q3" data-screen="q3">
+ <div class="qtop"><div class="qnav"><button type="button" class="back" aria-label="戻る">‹</button><span class="n">3/4</span><button type="button" class="close" aria-label="閉じる">✕</button></div><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+ <div class="qbody"><h2 class="q">縮毛矯正で、<br>気になることは？</h2><div class="opts">
+  <button type="button" class="opt" data-code="natural_look"><span>まっすぐすぎて不自然にならないか</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="damage"><span>傷み・手触り</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="time_price"><span>時間・料金</span><span class="ring"></span></button>
+  <button type="button" class="opt soft" data-code="first_time"><span>はじめてで分からない</span><span class="ring"></span></button>
+ </div></div>
+ <div class="qfoot"><button type="button" class="skip">スキップ</button><a data-coupon-id="CP00000011498303" data-placement="q3_exit" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">やめて予約へ</a></div>
+</section>
+<section class="qs" id="screen-q4" data-screen="q4">
+ <div class="qtop"><div class="qnav"><button type="button" class="back" aria-label="戻る">‹</button><span class="n">4/4</span><button type="button" class="close" aria-label="閉じる">✕</button></div><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+ <div class="qbody"><h2 class="q">どうなりたい？</h2><div class="opts">
+  <button type="button" class="opt" data-code="less_blow"><span>朝のブローを短くしたい</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="humidity"><span>雨の日も広がりにくくしたい</span><span class="ring"></span></button>
+  <button type="button" class="opt" data-code="gloss_keep_kuse"><span>くせはそのまま、ツヤと手触りがほしい</span><span class="ring"></span></button>
+  <button type="button" class="opt soft" data-code="consult"><span>相談して決めたい</span><span class="ring"></span></button>
+ </div></div>
+ <div class="qfoot"><button type="button" class="skip">スキップ</button><a data-coupon-id="CP00000011498303" data-placement="q4_exit" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">やめて予約へ</a></div>
+</section>
+<section class="loading" id="screen-loading" data-screen="loading"><div class="orb"><div></div></div><p>あなたに合うメニューを<br>選んでいます</p></section>
+
+<!-- ===================== 診断結果（v6：主推し1種＋実HPBクーポン4種） ===================== -->
+<section class="screen" id="screen-result" data-screen="result" data-result="">
+ <div class="ab-result">
+  <div class="ab-head"><h2 class="ab-thanks">あなたへのおすすめ</h2></div>
+
+  <section class="ab-main" id="result-main">
+   <div class="pic">
+    <img id="result-img" src="qa/assets/v4-result-kuse.jpg" alt="縮毛矯正の仕上がり">
+    <span class="kbn">※仕上がりには個人差があります</span>
+   </div>
+   <div class="ab-main-body">
+    <h2 id="result-title">あなた向け 縮毛矯正</h2>
+    <div class="ab-price" id="result-price"><s>¥27,500</s><span>¥25,000</span></div>
+    <p class="ab-cond" id="result-cond">新規限定<span data-deadline-inline>・1月7日（木）23:59 予約まで</span></p>
+    <p class="ab-warn" id="result-warn" hidden>※髪質改善では、くせは伸びません。</p>
+    <a class="ab-primary" id="result-cta" data-coupon-id="CP00000011498303" data-placement="result_main" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10">このクーポンで空きを見る</a>
+   </div>
+  </section>
+
+  <a class="line-btn" data-line-cta data-placement="result_line" href="https://vision-tokyo-line-harness.proud-pine-5fbd.workers.dev/r/youtube?ref=youtube"><i>LINE</i>公式LINEで相談する</a>
+  <p class="line-note">予約にLINE登録は不要です</p>
+
+  <h2 class="ab-other-title">他のクーポンもあります</h2>
+  <div class="cp-list">
+   <a class="cp" data-coupon-id="CP00000011500377" data-placement="result_list_1" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011500377&amp;add=0&amp;addMenu=0&amp;rootCd=10">
+    <img class="cp-img" src="hpb-coupon-images/CP00000011500377_original.jpg" alt="髪質改善トリートメントの仕上がり例" loading="lazy">
+    <div class="cp-info">
+     <h3 class="cp-name"><span class="nb">髪質改善</span><span class="nb">トリートメント</span></h3>
+     <p class="cp-price">¥9,900</p>
+     <p class="cp-cond">税込・新規限定</p>
+     <p class="cp-note">※髪質改善では、くせは伸びません。</p>
+    </div>
+    <span class="cp-pill">選ぶ</span>
+   </a>
+   <a class="cp" data-coupon-id="CP00000010984537" data-placement="result_list_2" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000010984537&amp;add=0&amp;addMenu=0&amp;rootCd=10">
+    <img class="cp-img" src="hpb-coupon-images/CP00000010984537_original.jpg" alt="カット＋美髪縮毛矯正の仕上がり例" loading="lazy">
+    <div class="cp-info">
+     <h3 class="cp-name"><span class="nb">カット＋</span><span class="nb">美髪縮毛矯正</span></h3>
+     <p class="cp-price">¥33,000</p>
+     <p class="cp-cond">税込・増田限定</p>
+    </div>
+    <span class="cp-pill">選ぶ</span>
+   </a>
+   <a class="cp" data-coupon-id="CP00000011198910" data-placement="result_list_3" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011198910&amp;add=0&amp;addMenu=0&amp;rootCd=10">
+    <img class="cp-img" src="hpb-coupon-images/CP00000011198910_original.jpg" alt="髪質改善カラーの仕上がり例" loading="lazy">
+    <div class="cp-info">
+     <h3 class="cp-name"><span class="nb">髪質改善カラー</span></h3>
+     <p class="cp-price">¥15,000</p>
+     <p class="cp-cond">税込・ひゅう限定</p>
+    </div>
+    <span class="cp-pill">選ぶ</span>
+   </a>
+   <a class="cp" data-coupon-id="CP00000011029637" data-placement="result_list_4" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011029637&amp;add=0&amp;addMenu=0&amp;rootCd=10">
+    <img class="cp-img" src="hpb-coupon-images/CP00000011029637_original.jpg" alt="カラー＋髪質改善トリートメントの仕上がり例" loading="lazy">
+    <div class="cp-info">
+     <h3 class="cp-name"><span class="nb">カラー＋</span><span class="nb">髪質改善TR</span></h3>
+     <p class="cp-price">¥15,000</p>
+     <p class="cp-cond">税込・ゆいと限定</p>
+    </div>
+    <span class="cp-pill">選ぶ</span>
+   </a>
+  </div>
+
+  <div class="ab-edit-row"><button type="button" class="ab-edit" id="result-edit">回答を変える</button></div>
+  <div class="ab-footer-note">
+   <span class="nb">※縮毛矯正¥25,000：新規限定・約3時間半・</span><span class="nb">担当おまかせ・ロング+¥1,100〜・</span><span class="nb">1月7日（木）23:59までのご予約・</span><span class="nb">2027年1月31日までのご来店・</span><span class="nb">他クーポン併用不可</span><br>
+   <span class="nb">※髪質改善トリートメント¥9,900：</span><span class="nb">新規限定・約1時間半</span><br>
+   <span class="nb">※増田限定カット＋美髪縮毛矯正：ロング+¥1,100〜</span><br>
+   <span class="nb">※ゆいと限定：指名料¥550・</span><span class="nb">ロング+¥1,100〜・併用不可</span><br>
+   <span class="nb">※その他のクーポンもロング料金が</span><span class="nb">かかる場合があります</span><br>
+   <span class="nb">※診断は目安です。当日のカウンセリングで</span><span class="nb">変わることがあります</span>
+  </div>
+ </div>
+</section>
+
+</div>
+<script>
+/* YouTube向け下LP：UTM保持・公式LINE振り分け・共通計測フック・4問診断。外部計測先への送信はしない。 */
+(function () {
+  "use strict";
+  var LP = "yt";
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var STORE_KEY = "vt_yt_utm_v1";
+  var LINE_BASE = "https://vision-tokyo-line-harness.proud-pine-5fbd.workers.dev/r/";
+  var HPB = {
+    shuku: "https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&couponId=CP00000011498303&add=0&addMenu=0&rootCd=10",
+    kaishitsu: "https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&couponId=CP00000011500377&add=0&addMenu=0&rootCd=10"
+  };
+  /* 主クーポンの予約期限（1月7日（木）23:59 JST まで） */
+  var DEADLINE_END = Date.parse("2027-01-08T00:00:00+09:00");
+
+  /* ---------- UTM：URLにあれば4項目まとめて置き換え、なければ同じタブの保持値を復元 ---------- */
+  var memStore = null;
+  function blankUtm() { return { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" }; }
+  function normalize(o) {
+    var out = blankUtm();
+    UTM_KEYS.forEach(function (k) { if (o && typeof o[k] === "string") out[k] = o[k]; });
+    return out;
+  }
+  function readQuery() {
+    var sp, out = blankUtm(), has = false;
+    try { sp = new URLSearchParams(window.location.search); } catch (e) { return null; }
+    UTM_KEYS.forEach(function (k) {
+      var v = sp.get(k);
+      v = v == null ? "" : String(v).trim().slice(0, 200);
+      if (v) has = true;
+      out[k] = v; /* 大文字・小文字はそのまま保持 */
+    });
+    return has ? out : null;
+  }
+  function loadStored() {
+    try {
+      var s = window.sessionStorage.getItem(STORE_KEY);
+      if (s) return normalize(JSON.parse(s));
+    } catch (e) {}
+    return memStore ? normalize(memStore) : null;
+  }
+  function saveUtm(o) {
+    memStore = normalize(o);
+    try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(memStore)); } catch (e) {}
+  }
+  var fromQuery = readQuery();
+  var UTM = fromQuery || loadStored() || blankUtm();
+  if (fromQuery) saveUtm(fromQuery);
+
+  /* ---------- 公式LINEの振り分け ---------- */
+  function lineRoute(src) {
+    var s = String(src || "").toLowerCase();
+    if (/^(?:meta|facebook|fb|instagram|ig|insta)(?:[-_ ]?ads?)?$/.test(s)) return "meta-ad";
+    if (/(?:^|\.)(?:facebook|instagram)\.com$/.test(s)) return "meta-ad";
+    return "youtube"; /* youtube・不明・その他は YouTube 用LPの既定 */
+  }
+  function lineHref() {
+    var route = lineRoute(UTM.utm_source);
+    var p = [];
+    if (route === "youtube") p.push("ref=youtube");
+    UTM_KEYS.forEach(function (k) { if (UTM[k]) p.push(k + "=" + encodeURIComponent(UTM[k])); });
+    return LINE_BASE + route + (p.length ? "?" + p.join("&") : "");
+  }
+  function applyLineLinks() {
+    var href = lineHref(), route = lineRoute(UTM.utm_source);
+    document.querySelectorAll("a[data-line-cta]").forEach(function (a) {
+      a.setAttribute("href", href);
+      a.setAttribute("data-line-route", route);
+    });
+  }
+
+  /* ---------- 共通計測フック ---------- */
+  window.vtEvents = window.vtEvents || [];
+  window.dataLayer = window.dataLayer || [];
+  function emit(ev) {
+    window.vtEvents.push(ev);
+    try { window.dataLayer.push(ev); } catch (e) {}
+    try {
+      var ce;
+      if (typeof window.CustomEvent === "function") ce = new CustomEvent("vt:track", { detail: ev });
+      else { ce = document.createEvent("CustomEvent"); ce.initCustomEvent("vt:track", false, false, ev); }
+      document.dispatchEvent(ce);
+    } catch (e) {}
+    return ev;
+  }
+  function track(name, extra) {
+    var ev = { event: name };
+    UTM_KEYS.forEach(function (k) { ev[k] = UTM[k]; });
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) ev[k] = extra[k];
+    ev.lp = LP;
+    return emit(ev);
+  }
+  window.vtTrack = track;
+
+  /* ---------- 期限表示 ---------- */
+  function renderDeadline() {
+    var left = DEADLINE_END - Date.now();
+    var on = left > 0;
+    document.querySelectorAll("[data-deadline],[data-deadline-inline]").forEach(function (e) { e.hidden = !on; });
+    if (!on) return;
+    var s = Math.floor(left / 1000);
+    var d = Math.floor(s / 86400); s %= 86400;
+    var h = Math.floor(s / 3600); s %= 3600;
+    var m = Math.floor(s / 60);
+    var txt = (d ? d + "日 " : "") + h + "時間 " + m + "分";
+    document.querySelectorAll("[data-cd]").forEach(function (n) { n.textContent = txt; });
+  }
+
+  /* ---------- 診断（分岐は12/29 LPのまま：Q4優先、次にQ1） ---------- */
+  var KEYS = { 1: "worry", 2: "hist", 3: "concern", 4: "goal" };
+  var ADVANCE_MS = 400, LOADING_MS = 800;
+  var answers = {}, started = false, attempt = 0, timer = null, currentResult = "";
+
+  function show(name) {
+    if (timer) { clearTimeout(timer); timer = null; }
+    document.querySelectorAll("[data-screen]").forEach(function (s) {
+      s.classList.toggle("is-on", s.getAttribute("data-screen") === name);
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function recommend() {
+    var worry = answers.worry, goal = answers.goal;
+    if (goal === "gloss_keep_kuse") return "kaishitsu";
+    if (goal === "less_blow" || goal === "humidity") return "shuku";
+    if (worry === "kuse") return "shuku";
+    if (worry === "pasa" || worry === "bleach_texture" || worry === "cut") return "kaishitsu";
+    return "shuku";
+  }
+  function isBleach() { return answers.worry === "bleach_texture" || answers.hist === "bleach"; }
+  function shukuTitle() {
+    if (answers.worry === "pasa") return ["パサつき向け", "縮毛矯正"];
+    if (isBleach()) return ["ブリーチ毛向け", "縮毛矯正"];
+    if (answers.worry === "kuse") return ["くせ・広がり向け", "縮毛矯正"];
+    if (answers.goal === "less_blow") return ["時短したい方向け", "縮毛矯正"];
+    if (answers.goal === "humidity") return ["くせ・広がり向け", "縮毛矯正"];
+    return ["あなた向け", "縮毛矯正"];
+  }
+  function setTitle(el, parts) {
+    el.textContent = "";
+    parts.forEach(function (p, i) {
+      if (i) el.appendChild(document.createTextNode(" "));
+      var s = document.createElement("span"); s.className = "nb"; s.textContent = p; el.appendChild(s);
+    });
+  }
+  function renderResult(kind) {
+    var img = document.getElementById("result-img");
+    var title = document.getElementById("result-title");
+    var price = document.getElementById("result-price");
+    var cond = document.getElementById("result-cond");
+    var warn = document.getElementById("result-warn");
+    var cta = document.getElementById("result-cta");
+    var parts;
+    if (kind === "kaishitsu") {
+      parts = ["ツヤ・手触り向け", "髪質改善TR"];
+      img.src = "qa/assets/v4-result-bleach.jpg"; img.alt = "髪質改善トリートメントの仕上がり例";
+      price.innerHTML = "<span>¥9,900</span>";
+      cond.innerHTML = "新規限定・約1時間半";
+      warn.hidden = false;
+      cta.href = HPB.kaishitsu; cta.setAttribute("data-coupon-id", "CP00000011500377");
+    } else {
+      parts = shukuTitle();
+      var b = isBleach();
+      img.src = b ? "qa/assets/v4-result-bleach.jpg" : "qa/assets/v4-result-kuse.jpg";
+      img.alt = b ? "ブリーチ毛の縮毛矯正の仕上がり" : "縮毛矯正の仕上がり";
+      price.innerHTML = "<s>¥27,500</s><span>¥25,000</span>";
+      cond.innerHTML = "新規限定<span data-deadline-inline>・1月7日（木）23:59 予約まで</span>";
+      warn.hidden = true;
+      cta.href = HPB.shuku; cta.setAttribute("data-coupon-id", "CP00000011498303");
+    }
+    setTitle(title, parts);
+    cta.setAttribute("data-placement", "result_main_" + kind);
+    document.querySelectorAll("#screen-result .cp").forEach(function (a, i) {
+      a.setAttribute("data-placement", "result_list_" + (i + 1) + "_" + kind);
+    });
+    var scr = document.getElementById("screen-result");
+    scr.setAttribute("data-result", kind);
+    currentResult = kind;
+    renderDeadline();
+    return parts.join(" ");
+  }
+  function startIfNeeded(via) {
+    if (started) return;
+    started = true; attempt += 1;
+    track("quiz_start", { via: via, attempt: attempt });
+  }
+  function goResult() {
+    show("loading");
+    timer = setTimeout(function () {
+      timer = null;
+      var kind = recommend();
+      var t = renderResult(kind);
+      show("result");
+      track("quiz_complete", {
+        result: kind, result_title: t,
+        main_coupon_id: kind === "kaishitsu" ? "CP00000011500377" : "CP00000011498303",
+        q1: answers.worry || "", q2: answers.hist || "", q3: answers.concern || "", q4: answers.goal || "",
+        attempt: attempt
+      });
+    }, LOADING_MS);
+  }
+  function after(q) { if (q < 4) show("q" + (q + 1)); else goResult(); }
+  function qOf(node) {
+    var s = node.closest("[data-screen]");
+    var m = s && /^q([1-4])$/.exec(s.getAttribute("data-screen") || "");
+    return m ? Number(m[1]) : 0;
+  }
+  function markSel(q, code) {
+    var scr = document.getElementById("screen-q" + q);
+    if (!scr) return;
+    scr.querySelectorAll(".opt").forEach(function (o) {
+      var on = o.getAttribute("data-code") === code;
+      o.classList.toggle("sel", on);
+      o.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function answer(q, code, via) {
+    if (q === 1) startIfNeeded(via);
+    answers[KEYS[q]] = code;
+    markSel(q, code);
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { timer = null; after(q); }, ADVANCE_MS);
+  }
+  function resetQuiz() {
+    var from = currentResult;
+    if (timer) { clearTimeout(timer); timer = null; }
+    answers = {}; started = false; currentResult = "";
+    document.querySelectorAll(".opt.sel,.v4o.on").forEach(function (o) { o.classList.remove("sel", "on"); });
+    document.querySelectorAll(".opt[aria-pressed]").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+    renderResult("shuku"); /* 結果表示を初期状態へ戻す */
+    document.getElementById("screen-result").setAttribute("data-result", "");
+    currentResult = "";
+    track("quiz_reset", { from_result: from });
+    show("q1"); /* UTMは保持したまま、Q1からやり直す */
+  }
+
+  /* ---------- クリック（1クリック＝1イベント。中の画像・文字も closest で同じ要素に集約） ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) t = t && t.parentNode;
+    if (!t || !t.closest) return;
+
+    var hpb = t.closest("a[data-coupon-id]");
+    if (hpb) {
+      emit({
+        event: "hpb_click",
+        utm_source: UTM.utm_source, utm_medium: UTM.utm_medium,
+        utm_campaign: UTM.utm_campaign, utm_content: UTM.utm_content,
+        coupon_id: hpb.getAttribute("data-coupon-id") || "",
+        placement: hpb.getAttribute("data-placement") || "",
+        lp: LP
+      });
+      return; /* HPBのURLはそのまま遷移 */
+    }
+    var line = t.closest("a[data-line-cta]");
+    if (line) {
+      var href = lineHref();
+      line.setAttribute("href", href);
+      track("line_click", { placement: line.getAttribute("data-placement") || "", line_route: lineRoute(UTM.utm_source), destination: href });
+      return;
+    }
+    var h1 = t.closest("[data-hero-q1]");
+    if (h1) {
+      e.preventDefault();
+      var code = h1.getAttribute("data-hero-q1");
+      h1.classList.add("on");
+      startIfNeeded("hero_q1");
+      answers.worry = code;
+      markSel(1, code);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { timer = null; h1.classList.remove("on"); show("q2"); }, 250);
+      return;
+    }
+    if (t.closest("[data-start-quiz]")) { e.preventDefault(); show("q1"); return; }
+    if (t.closest("#result-edit")) { e.preventDefault(); resetQuiz(); return; }
+
+    var q = qOf(t);
+    if (!q) return;
+    var opt = t.closest(".opt");
+    if (opt) { e.preventDefault(); answer(q, opt.getAttribute("data-code"), "q1_screen"); return; }
+    if (t.closest(".skip")) { e.preventDefault(); answer(q, "skip", "q1_skip"); return; }
+    if (t.closest(".back")) { e.preventDefault(); show(q <= 1 ? "hero" : "q" + (q - 1)); return; }
+    if (t.closest(".close")) { e.preventDefault(); show("hero"); return; }
+  });
+
+  /* ---------- 初期化 ---------- */
+  applyLineLinks();
+  renderDeadline();
+  setInterval(renderDeadline, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) renderDeadline(); });
+  show("hero");
+  track("lp_view", { line_route: lineRoute(UTM.utm_source), utm_restored: fromQuery ? false : !!(UTM.utm_source || UTM.utm_medium || UTM.utm_campaign || UTM.utm_content) });
+})();
+</script>
 </body>
 </html>
