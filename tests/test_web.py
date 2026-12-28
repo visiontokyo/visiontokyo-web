@@ -79,6 +79,22 @@ class QualityTests(unittest.TestCase):
         })
         self.assertEqual(self.evaluate([self.page, e]), [])
 
+    def test_public_provenance_flat_qc(self):
+        e = self.write("reviews/change/provenance.json", {
+            "run_tag": "lp-meta-hero-20261228",
+            "generator": "claude-opus",
+            "generated_at_jst": "2026-12-28 20:00 JST",
+            "branch": "ads/lp-hero-copy-20261228",
+            "hypothesis": "hero-copy",
+            "files": {self.page: self.digest},
+            "qc_score": 80,
+            "diff_check_passed": True,
+            "playwright_viewports": ["390x844", "375x667"],
+        })
+        self.assertEqual(self.evaluate([self.page, e]), [])
+        raw = (self.root / e).read_bytes()
+        self.assertFalse(scanner.inspect(e, raw))
+
     def test_wrong_model_and_failed_run(self):
         q = self.write("qc.json", self.qc)
         for data in [
@@ -164,9 +180,46 @@ class SafetyTests(unittest.TestCase):
 
     def test_scanner_files_and_examples(self):
         self.assertTrue(scanner.inspect(".env", b""))
-        self.assertTrue(scanner.inspect("image.png", b"\xff\xfe"))
+        self.assertFalse(scanner.inspect("apps/lp/hero.png", b"\x89PNG\r\n\x1a\n\xff\xfe"))
+        self.assertFalse(scanner.inspect("apps/lp/hero.jpg", b"\xff\xd8\xff\xe0\x00\x10JFIF"))
+        self.assertFalse(scanner.inspect("apps/lp/hero.jpeg", b"\xff\xd8\xff\xe0\x00\x10JFIF"))
+        self.assertFalse(scanner.inspect("apps/lp/hero.webp", b"RIFF\x00\x00\x00\x00WEBP"))
+        self.assertFalse(scanner.inspect("apps/lp/hero.avif", b"\x00\x00\x00\x1cftypavif"))
+        self.assertFalse(scanner.inspect("apps/lp/favicon.ico", b"\x00\x00\x01\x00"))
+        self.assertFalse(scanner.inspect("apps/lp/font.woff2", b"wOF2\x00\x01"))
+        self.assertFalse(scanner.inspect("apps/lp/hero.svg", b'<svg xmlns="http://www.w3.org/2000/svg"></svg>'))
+        self.assertTrue(scanner.inspect("payload.bin", b"\xff\xfe"))
+        self.assertTrue(scanner.inspect("secret.db", b"SQLite format 3\x00"))
         self.assertFalse(scanner.inspect(".env.example", b"META_ADS_TOKEN=REPLACE_ME\n"))
         self.assertTrue(scanner.inspect(".env.example", b"SOME_VALUE=actual\n"))
+
+    def test_public_lp_values_are_allowed(self):
+        allowed = [
+            "CP" + "1234567890" + "12",
+            "増田",
+            "増田翔太",
+            "ひゅう",
+            "ゆいと",
+            "担当スタイリスト: 増田翔太 / ひゅう / ゆいと",
+        ]
+        for sample in allowed:
+            with self.subTest(sample=sample):
+                self.assertFalse(scanner.inspect("apps/lp/meta/index.html", sample.encode()))
+        self.assertNotIn("coupon_internal_id", scanner.PATTERNS)
+
+    def test_private_identifiers_remain_blocked(self):
+        blocked = [
+            ("uuid.txt", "123e4567" + "-e89b-12d3-a456-" + "426614" + "174000"),
+            ("session.txt", '"session_id": "' + "abc12345" + '"'),
+            ("path.txt", "/" + "workspace/tmp/file.txt"),
+            ("home.txt", "/" + "Users/example/file.txt"),
+            ("home2.txt", "/" + "home/example/file.txt"),
+            ("vol.txt", "/" + "Volumes/disk/file.txt"),
+            ("sales.txt", '"sales_jpy": ' + "1234"),
+        ]
+        for name, sample in blocked:
+            with self.subTest(name=name):
+                self.assertTrue(scanner.inspect(name, sample.encode()))
 
     def test_deploy_disabled(self):
         with mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(deploy, "request") as request:

@@ -64,10 +64,6 @@ customers/
 secrets/
 raw/
 raw-data/
-*.png
-*.jpg
-*.jpeg
-*.webp
 *.gif
 *.heic
 *.pdf
