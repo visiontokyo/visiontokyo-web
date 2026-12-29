@@ -38,6 +38,9 @@ def is_page(name):
         return False
     if p.name == "README.md" or p.name == ".gitkeep":
         return False
+    # Worker JS is routing/measurement code, not a visual LP page.
+    if name.startswith("workers/") and p.suffix.lower() in {".js", ".mjs"}:
+        return False
     if name.startswith(PAGE_ROOTS):
         return True
     return p.suffix.lower() in {".html", ".htm"}

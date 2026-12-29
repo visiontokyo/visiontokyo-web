@@ -40,6 +40,22 @@
       },
       "staff_policy": "youtube_lp_approved_stylists_only",
       "notes": "Week 1 A/A validation for /yt/ after Phase 2 external event hook approval."
+    },
+    {
+      "test_id": "meta_20270109_simple_yt_base",
+      "lp_channel": "meta",
+      "path": "/",
+      "theme": "lp_structure_simple_yt_base",
+      "primary_metric": "hpb_click_rate",
+      "status": "scheduled",
+      "start": "2027-01-09T00:00:00+09:00",
+      "end": "2027-01-15T23:59:59+09:00",
+      "arms": {
+        "A": "QA_V3_HERO_A",
+        "B": "AD_LP_SIMPLE_YT_V1"
+      },
+      "staff_policy": "meta_lp_approved_stylists_only",
+      "notes": "Time-gated 50/50 A/B. Before 2027-01-09 00:00 JST and after 2027-01-15 23:59:59 JST, / stays on QA_V3_HERO_A. Does not change meta_20261230_aa_validation."
     }
   ]
 }

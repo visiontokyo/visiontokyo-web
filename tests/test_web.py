@@ -59,6 +59,9 @@ class QualityTests(unittest.TestCase):
     def test_page_change_requires_evidence(self):
         self.assertTrue(self.evaluate([self.page]))
 
+    def test_worker_js_is_not_a_visual_page(self):
+        self.assertEqual(self.evaluate(["workers/lp-root-ab.js", "workers/worker.js"]), [])
+
     def test_provenance_json(self):
         e = self.evidence()
         q = self.write("reviews/change/qc.json", self.qc)

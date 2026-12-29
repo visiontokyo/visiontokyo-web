@@ -102,8 +102,10 @@ class LpAbWeek1Tests(unittest.TestCase):
         self.assertEqual(cfg["rules"]["min_views_per_arm"], 400)
         self.assertEqual(cfg["rules"]["srm_min_arm_share"], 0.45)
         self.assertEqual(cfg["rules"]["srm_max_arm_share"], 0.55)
-        for exp in cfg["experiments"]:
-            self.assertEqual(exp["status"], "draft")
+        statuses = {exp["test_id"]: exp["status"] for exp in cfg["experiments"]}
+        self.assertEqual(statuses["meta_20261230_aa_validation"], "draft")
+        self.assertEqual(statuses["yt_20261230_aa_validation"], "draft")
+        self.assertEqual(statuses["meta_20270109_simple_yt_base"], "scheduled")
 
         doc = SCHEDULE_DOC_PATH.read_text(encoding="utf-8")
         self.assertIn("23:59", doc)
@@ -124,6 +126,19 @@ class LpAbWeek1Tests(unittest.TestCase):
         self.assertEqual(payload["aa_simulation"]["botCookiesSet"], 0)
         self.assertEqual(payload["aa_simulation"]["botCountedInSrm"], 0)
         self.assertEqual(payload["aa_simulation"]["splitGuardStatus"], "OK")
+
+    def test_meta_root_ab_routing_js(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node.jsが必要です")
+        result = subprocess.run(
+            [node, str(ROOT / "tests/test_lp_root_ab.js")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        payload = json.loads(result.stdout.strip().splitlines()[-1])
+        self.assertEqual(payload["status"], "PASS")
+        self.assertEqual(payload["split"]["countA"] + payload["split"]["countB"], 1000)
 
 
 if __name__ == "__main__":

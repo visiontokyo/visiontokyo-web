@@ -1,0 +1,32 @@
+{
+  "standard": "STANDARD_QC_FLOW_v2",
+  "status": "PASS",
+  "score": 90,
+  "verdict": "pass",
+  "mandatory_ng": 0,
+  "reviewed_at_jst": "2026-12-29T11:56:00+09:00",
+  "commit": "91c6220929e31ea4385c821e8e00d606470e4a1e",
+  "headtop_diff_px_390": 0.34,
+  "notes": "Layout-package test (reviews/FAQ reduced); OfferView excluded from comparison; fix / kaishitsu→shuku link parity before test start.",
+  "link_parity_resolution": {
+    "status": "resolved",
+    "commit": "d8f533e72bffad1947329c343acd3f861e95fc91",
+    "description": "Resolved by removing the kaishitsu→shuku cross-link from B with Claude Opus in commit d8f533e72bffad1947329c343acd3f861e95fc91. Production / is unchanged."
+  },
+  "diff_check": {
+    "completed": true,
+    "unintended_differences": 0
+  },
+  "viewports": [
+    "390x844",
+    "375x667"
+  ],
+  "files": {
+    "apps/lp/b/index.html": "79ad3fe17ff7ca6f5ddd4aff1d64b96c3e35e6e5603b1b94e8beaa7aded853b5"
+  },
+  "reviewed_files": {
+    "apps/lp/b/index.html": "22bc0b191c31d926e7bb9ba49a0bbcc52f20d28c22e61bb1aee086b941e7e6b4"
+  },
+  "post_review_note": "The 90-point review applies to 91c6220. The files entry records the current page after the requested cross-link removal (and removal of its unused CSS); this follow-up was not a separate quality review.",
+  "deleted_files": []
+}
