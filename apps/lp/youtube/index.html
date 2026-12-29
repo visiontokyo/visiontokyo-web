@@ -327,7 +327,7 @@ h1,h2,h3,.h{text-align:center}
 
 </div>
 <script>
-/* YouTube向け下LP：UTM保持・公式LINE振り分け・共通計測フック・4問診断。外部計測先への送信はしない。 */
+/* YouTube向け下LP：UTM保持・公式LINE振り分け・共通計測フック・4問診断。計測は自社 /api/lp-event へ非同期送信のみ（匿名ID・個人情報なし）。 */
 (function () {
   "use strict";
   var LP = "yt";
@@ -397,12 +397,114 @@ h1,h2,h3,.h{text-align:center}
     });
   }
 
+  /* ---------- 自社計測API送信（/api/lp-event、匿名ID・非同期・失敗しても遷移を止めない） ---------- */
+  var IS_MEASUREMENT_TEST = (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      return q.get("measurement_test") === "1" || q.get("vt_test") === "1";
+    } catch (e) { return false; }
+  })();
+  var VID_KEY = "vt_vid", SID_KEY = "vt_sid", SCROLL_KEY = "vt_scroll_v1";
+  var SESSION_IDLE_MS = 30 * 60 * 1000;
+  var LP_EVENT_NAMES = {
+    lp_view: 1, scroll_25: 1, scroll_50: 1, scroll_75: 1, scroll_100: 1,
+    quiz_start: 1, quiz_q1_done: 1, quiz_q2_done: 1, quiz_q3_done: 1, quiz_q4_done: 1,
+    quiz_complete: 1, reco_view: 1, offer_view: 1, line_click: 1, hpb_click: 1
+  };
+  var VALUE_KEYS = ["placement", "coupon_id", "result", "via", "line_route"];
+  var memIds = {};
+  function ssGet(k) {
+    try { var v = window.sessionStorage.getItem(k); if (v != null) return v; } catch (e) {}
+    return Object.prototype.hasOwnProperty.call(memIds, k) ? memIds[k] : null;
+  }
+  function ssSet(k, v) {
+    memIds[k] = v;
+    try { window.sessionStorage.setItem(k, v); } catch (e) {}
+  }
+  function randHex(bytes) {
+    var out = "", i, a;
+    try {
+      a = new Uint8Array(bytes);
+      window.crypto.getRandomValues(a);
+      for (i = 0; i < a.length; i++) out += (a[i] < 16 ? "0" : "") + a[i].toString(16);
+      return out;
+    } catch (e) {}
+    for (i = 0; i < bytes; i++) out += ("0" + Math.floor(Math.random() * 256).toString(16)).slice(-2);
+    return out;
+  }
+  function visitorId() {
+    var v = ssGet(VID_KEY);
+    if (!v || !/^[0-9a-f]{32}$/.test(v)) { v = randHex(16); ssSet(VID_KEY, v); }
+    return v;
+  }
+  function sessionId() {
+    var now = Date.now(), cur = null;
+    try { cur = JSON.parse(ssGet(SID_KEY) || "null"); } catch (e) { cur = null; }
+    if (!cur || typeof cur.id !== "string" || !/^[0-9a-f]{32}$/.test(cur.id) || !(now - Number(cur.last) <= SESSION_IDLE_MS)) {
+      cur = { id: randHex(16), last: now };
+    }
+    cur.last = now;
+    ssSet(SID_KEY, JSON.stringify(cur));
+    return cur.id;
+  }
+  function lpEventName(ev) {
+    var n = ev && ev.event;
+    if (n === "quiz_answer") {
+      var step = Number(ev.step);
+      return step >= 1 && step <= 4 && Math.floor(step) === step ? "quiz_q" + step + "_done" : null;
+    }
+    if (n === "quiz_result") return "quiz_complete";
+    return LP_EVENT_NAMES[n] === 1 ? n : null;
+  }
+  function eventValue(ev) {
+    var p = [];
+    VALUE_KEYS.forEach(function (k) {
+      var v = ev[k];
+      if (v != null && v !== "") p.push(k + "=" + String(v));
+    });
+    return p.length ? p.join("&").slice(0, 200) : null;
+  }
+  function sendToLpEventApi(ev) {
+    try {
+      if (window.VT_DISABLE_LP_BEACON === true) return false;
+      if (window.location.protocol === "file:" && !window.VT_LP_EVENT_ENDPOINT) return false;
+      var name = lpEventName(ev);
+      if (!name) return false;
+      var url = String(window.VT_LP_EVENT_ENDPOINT || "/api/lp-event");
+      if (IS_MEASUREMENT_TEST) url += (url.indexOf("?") >= 0 ? "&" : "?") + "measurement_test=1";
+      var body = JSON.stringify({ v: 1, events: [{
+        event_id: randHex(16),
+        ts_ms: Date.now(),
+        session_id: sessionId(),
+        visitor_id: visitorId(),
+        event_name: name,
+        event_value: eventValue(ev),
+        path: window.location.pathname,
+        utm_source: UTM.utm_source, utm_medium: UTM.utm_medium,
+        utm_campaign: UTM.utm_campaign, utm_content: UTM.utm_content,
+        is_test: IS_MEASUREMENT_TEST ? 1 : 0
+      }] });
+      var queued = false;
+      if (navigator.sendBeacon) {
+        try { queued = navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=UTF-8" })); } catch (e) { queued = false; }
+      }
+      if (!queued && typeof window.fetch === "function") {
+        var pr = window.fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: body, keepalive: true, credentials: "same-origin" });
+        if (pr && typeof pr.catch === "function") pr.catch(function () {});
+        queued = true;
+      }
+      return queued;
+    } catch (e) { return false; }
+  }
+  window.vtSendLpEvent = sendToLpEventApi;
+
   /* ---------- 共通計測フック ---------- */
   window.vtEvents = window.vtEvents || [];
   window.dataLayer = window.dataLayer || [];
   function emit(ev) {
     window.vtEvents.push(ev);
     try { window.dataLayer.push(ev); } catch (e) {}
+    try { sendToLpEventApi(ev); } catch (e) {}
     try {
       var ce;
       if (typeof window.CustomEvent === "function") ce = new CustomEvent("vt:track", { detail: ev });
@@ -419,6 +521,39 @@ h1,h2,h3,.h{text-align:center}
     return emit(ev);
   }
   window.vtTrack = track;
+
+  /* ---------- スクロール深度（25/50/75/100%、各セッション1回まで。DOMは追加しない） ---------- */
+  var SCROLL_STEPS = [25, 50, 75, 100], scrollTicking = false;
+  function scrollDone() {
+    var sid = sessionId(), st = null;
+    try { st = JSON.parse(ssGet(SCROLL_KEY) || "null"); } catch (e) { st = null; }
+    if (!st || st.sid !== sid || typeof st.done !== "object" || !st.done) st = { sid: sid, done: {} };
+    return st;
+  }
+  function checkScroll() {
+    scrollTicking = false;
+    try {
+      var de = document.documentElement, b = document.body;
+      var full = Math.max(de.scrollHeight, b ? b.scrollHeight : 0);
+      var top = window.pageYOffset || de.scrollTop || 0;
+      if (!full || top <= 0) return; /* 画面切替時の scrollTo(0,0) では発火させない */
+      var seen = top + (window.innerHeight || de.clientHeight || 0);
+      var pct = Math.min(100, (seen / full) * 100);
+      var st = scrollDone(), changed = false;
+      SCROLL_STEPS.forEach(function (s) {
+        if (pct + 0.5 >= s && !st.done[s]) { st.done[s] = 1; changed = true; track("scroll_" + s, { depth: s }); }
+      });
+      if (changed) ssSet(SCROLL_KEY, JSON.stringify(st));
+    } catch (e) {}
+  }
+  try {
+    window.addEventListener("scroll", function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(checkScroll);
+      else setTimeout(checkScroll, 100);
+    }, { passive: true });
+  } catch (e) {}
 
   /* ---------- 期限表示 ---------- */
   function renderDeadline() {

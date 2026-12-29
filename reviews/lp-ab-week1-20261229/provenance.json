@@ -1,0 +1,13 @@
+{
+  "generator": "claude-opus-5-5",
+  "run_tag": "opus-20261229-lp-ab-week1",
+  "generated_at_jst": "2026-12-29T05:09:00+09:00",
+  "branch": "feat/lp-ab-week1-measurement",
+  "hypothesis": "Week 1 LP auto AB measurement foundation: D1 schema, bot-excluding 50/50 Worker assignment + 45:55 SRM guard, and non-visual /yt/ external sendBeacon hook to /api/lp-event.",
+  "files": {
+    "workers/lp-ab-measurement.js": "44c52155a5b6982707114f6b010a59b9f824da47189435de0762d6d428e50037",
+    "apps/lp/youtube/index.html": "f58f7b4c7f1b69586e8aab6b7f4637154f4550b36ce597794174a76868a3a130"
+  },
+  "grok_manual_edits": 0,
+  "visual_diff_note": "Zero HTML/CSS/layout changes on apps/lp/youtube/index.html; awaiting STANDARD_QC_FLOW_v2 review and qc.json from QC agent before production promotion."
+}

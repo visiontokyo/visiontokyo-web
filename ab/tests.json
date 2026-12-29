@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "ab_enabled_default": false,
+  "kill_switch_default": "0",
+  "rules": {
+    "min_days": 7,
+    "min_views_per_arm": 400,
+    "win_lift_ratio": 0.2,
+    "srm_min_total_assignments": 200,
+    "srm_min_arm_share": 0.45,
+    "srm_max_arm_share": 0.55,
+    "one_theme_per_test": true,
+    "separate_change_days": ["lp", "ad", "budget"]
+  },
+  "experiments": [
+    {
+      "test_id": "meta_20261230_aa_validation",
+      "lp_channel": "meta",
+      "path": "/",
+      "theme": "aa_validation",
+      "primary_metric": "hpb_click_rate",
+      "status": "draft",
+      "arms": {
+        "A": "QA_V3_HERO_A",
+        "B": "QA_V3_HERO_A"
+      },
+      "staff_policy": "meta_lp_approved_stylists_only",
+      "notes": "Week 1 A/A validation only. Identical routes on A and B to verify 50/50 split and bot exclusion."
+    },
+    {
+      "test_id": "yt_20261230_aa_validation",
+      "lp_channel": "youtube",
+      "path": "/yt/",
+      "theme": "aa_validation",
+      "primary_metric": "line_or_hpb_click_rate",
+      "status": "draft",
+      "arms": {
+        "A": "YT_LP_V1",
+        "B": "YT_LP_V1"
+      },
+      "staff_policy": "youtube_lp_approved_stylists_only",
+      "notes": "Week 1 A/A validation for /yt/ after Phase 2 external event hook approval."
+    }
+  ]
+}

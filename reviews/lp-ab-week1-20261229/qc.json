@@ -1,0 +1,23 @@
+{
+  "standard": "STANDARD_QC_FLOW_v2",
+  "status": "PASS",
+  "score": 98,
+  "mandatory_ng": 0,
+  "verdict": "pass",
+  "reviewed_at_jst": "2026-12-29T05:15:00+09:00",
+  "commit": "57f4ece8c5a8b7e71336b1f890275a6b6072cddf",
+  "summary": "Week 1 LP AB measurement foundation verified: Opus provenance & SHA-256 match (grok_manual_edits=0), zero visual diff on /yt/, sensitive scan 0/100, unit & A/A SRM harness 3/3 PASS.",
+  "diff_check": {
+    "completed": true,
+    "unintended_differences": 0
+  },
+  "viewports": [
+    "390x844",
+    "375x667"
+  ],
+  "files": {
+    "workers/lp-ab-measurement.js": "44c52155a5b6982707114f6b010a59b9f824da47189435de0762d6d428e50037",
+    "apps/lp/youtube/index.html": "f58f7b4c7f1b69586e8aab6b7f4637154f4550b36ce597794174a76868a3a130"
+  },
+  "deleted_files": []
+}
