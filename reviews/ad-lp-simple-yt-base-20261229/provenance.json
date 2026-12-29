@@ -2,12 +2,12 @@
   "model": "claude-opus",
   "generator": "claude-opus-5-5",
   "run_tag": "opus-20261229-ad-lp-simple-yt-base",
-  "generated_at_jst": "2026-12-29T12:00:00+09:00",
+  "generated_at_jst": "2026-12-29T11:50:30+09:00",
   "branch": "feat/ad-lp-simple-yt-base",
-  "hypothesis": "Meta広告LP（/）を、/yt/ の構成を土台に広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版（B案 AD_LP_SIMPLE_YT_V1）にすると、文字が減って予約の迷いが減り、HPBクリック率が上がる。",
+  "hypothesis": "Meta広告LP（/）を、/yt/ の構成を土台に広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版（B案 AD_LP_SIMPLE_YT_V1）にすると、文字が減って予約の迷いが減り、HPBクリック率が上がる。1テストに1テーマとするため、結果画面に他のクーポン一覧は載せず、HPB導線は今の / と同じ4つだけ。",
   "files": {
-    "apps/lp/b/index.html": "72399a7b6e6e491a55ef9cb98cdfc742d1d960a8d7a08478c7f5866bdeeedf4d",
-    "ab/variants/meta_simple_yt_base/variant.json": "ba3a9e0f6c627b978ef447caf4818bdd1ca34235c7758a5b76f2e6e7257ea2e8"
+    "apps/lp/b/index.html": "22bc0b191c31d926e7bb9ba49a0bbcc52f20d28c22e61bb1aee086b941e7e6b4",
+    "ab/variants/meta_simple_yt_base/variant.json": "8e5dcb052a6638134e30e8ab21ed8e6e04934900acd779c0a3f028d1b38de048"
   },
   "grok_manual_edits": 0,
   "author_self_check": {
@@ -18,5 +18,6 @@
     "measurement_test_param": true,
     "event_sequence_matches_arm_a": true,
     "note": "制作者の自己確認。正式な品質チェック（qc.json）は品質チェック担当が作成する。"
-  }
+  },
+  "first_view_note": "FV の AFTER を動画から /yt/ と同じ静止画に変更し、/yt/ の top:-159px から5px下げた top:-154px で左右の頭頂をそろえた（390×844・375×667 とも差0.34px）。"
 }

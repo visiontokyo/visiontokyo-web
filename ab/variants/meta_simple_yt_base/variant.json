@@ -3,7 +3,7 @@
   "variant_id": "AD_LP_SIMPLE_YT_V1",
   "status": "draft",
   "created_jst": "2026-12-29",
-  "description": "Meta広告LP（/）のB案。/yt/（YT_LP_V1）の構成・見た目を土台に、広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版。診断4問・結果の振り分け・期限表示・計測の発火は QA_V3_HERO_A と同じ。",
+  "description": "Meta広告LP（/）のB案。/yt/（YT_LP_V1）の構成・見た目を土台に、広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版。結果画面に他のクーポン一覧は載せず、HPB導線は A と同じ4つだけ（1テストに1テーマ：A との差はシンプル化だけ）。診断4問・結果の振り分け・期限表示・計測の発火は QA_V3_HERO_A と同じ。",
   "source_file": "apps/lp/b/index.html",
   "preview_path": "/lp/b/",
   "lp_channel": "meta",
@@ -35,18 +35,12 @@
     "quiz_measure_script": "/vt-quiz-measure.js（A と同じ読み込み順）",
     "data_screen": ["hero", "q1", "q2", "q3", "q4", "loading", "shuku-result", "kaishitsu-result"],
     "shared_track_ids": ["hero_reservation", "story_reservation", "result_shuku_reservation", "result_kaishitsu_reservation"],
-    "b_only_track_ids": [
-      "result_shuku_list_kaishitsu",
-      "result_shuku_list_cut_shuku",
-      "result_shuku_list_bleach_cut",
-      "result_shuku_list_kaishitsu_color",
-      "result_kaishitsu_list_cut_shuku",
-      "result_kaishitsu_list_bleach_cut",
-      "result_kaishitsu_list_kaishitsu_color"
-    ],
+    "b_only_track_ids": [],
+    "hpb_links": "HPB導線は A と同じ4つだけ（hero_reservation・story_reservation・result_shuku_reservation → CP00000011498303、result_kaishitsu_reservation → CP00000011500377）。結果画面の「他のクーポンもあります」一覧は載せない",
     "hpb_utm": "HPBリンクに UTM を付けない（A と同じ）",
     "seasonal_offer": "vt-seasonal-offer の script と css は A と同一。1/8 0:00 以降の切替も A と同じ",
     "lp_event_beacon": "A（apps/lp/meta/index.html）にも B にも /api/lp-event の送信はない。A に追加するときは同じ変更で B にも追加する",
+    "first_view": "AFTER は /yt/ と同じ静止画 /qa/assets/after_poster_7s.jpg（横幅400px）。/yt/ の top:-159px では AFTER の頭頂が BEFORE より約5px上になるため、B は top:-154px（5px下げ）にして左右の頭頂をそろえる（390×844・375×667 とも差0.34px）。 今の / の AFTER は動画で、再生中に頭頂が BEFORE より下になる（390×844 で約41px）。FV の画像は見た目の調整で、計測・診断・HPB導線には影響しない。",
     "known_difference": "OfferView（.ticket.inres の表示）は、B では縮毛結果の最初の画面に入るため A より早く発火しやすい。主指標 hpb_click_rate には影響しない"
   },
   "worker_requirements": [
@@ -54,7 +48,7 @@
     "X-VT-LP-Route に variant_id、X-VT-AB に test_id:arm を出し、Vary: Cookie を付ける（applyAbResponseHeaders を使う）。",
     "B の HTML は / で返しても、画像・動画は絶対パス /qa/assets/...、計測は /vt-quiz-measure.js を参照するので、追加の静的ファイルは不要。",
     "AB_KILL_SWITCH=1 または AB_ENABLED が true 以外のときは、全員に A（QA_V3_HERO_A）を返す（既存の assignArm の挙動）。",
-    "/api/quiz-event が button_id を許可リストで絞っている場合は、b_only_track_ids を追加する。"
+    "B の button_id は A と同じ4つだけなので、/api/quiz-event の button_id 許可リストへの追加は不要。"
   ],
   "activation": {
     "requires_owner_approval": true,

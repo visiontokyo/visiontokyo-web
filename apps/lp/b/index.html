@@ -28,7 +28,9 @@ h1,h2,h3,.h{text-align:center}
 .ba-col{flex:1;min-width:0;height:100%;overflow:hidden;position:relative;background:#1a1a1a}
 .ba-col img{position:absolute;left:50%;max-width:none;height:auto}
 .ba-before img{width:331px;top:0;transform:translateX(calc(-50% - 18px))}
-.ba-after video{position:absolute;left:50%;max-width:none;width:400px;height:auto;top:-159px;transform:translateX(-50%)}
+/* AFTER は /yt/ と同じ静止画・同じ横幅（動画は再生中に頭の位置が上下し、BEFORE と頭頂がそろわないため）。
+   /yt/ の top:-159px では AFTER の頭頂が BEFORE より約5px上になるので、5px 下げて左右の頭頂をそろえる。 */
+.ba-after img{width:400px;top:-154px;transform:translateX(-50%)}
 .hx-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.37) 0,rgba(0,0,0,.1) 129px,rgba(0,0,0,0) 252px,rgba(0,0,0,.35) 100%)}
 .hx-catch{position:absolute;left:12px;right:12px;top:11px;z-index:4;text-align:center}
 .hx-catch h1{font-size:33px;line-height:1.25;font-weight:900;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}
@@ -129,15 +131,6 @@ h1,h2,h3,.h{text-align:center}
 .ab-primary{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0 4px;border-radius:30px;background:linear-gradient(180deg,#c9607f,#b04d6c);box-shadow:0 8px 20px rgba(176,77,108,.28);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
 .ab-staff{margin-top:8px;font-size:12px;font-weight:700;color:var(--grey)}
 .tolink{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:var(--rose);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.ab-other-title{font-size:19px;line-height:1.3;font-weight:800;margin:24px 0 10px}
-.cp-list{display:flex;flex-direction:column;gap:10px}
-.cp{position:relative;display:block;padding:12px 64px 12px 14px;background:#fff;border:1px solid #e6d6dc;border-radius:12px;color:var(--ink);text-decoration:none;text-align:left}
-.cp-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--rose-d);background:var(--blush);border-radius:999px;padding:1px 9px}
-.cp-name{margin-top:4px;font-size:15.5px;line-height:1.4;font-weight:800;text-align:left}
-.cp-price{margin-top:4px;font-size:22px;line-height:1.15;font-weight:800;color:#93394f;white-space:nowrap}
-.cp-price small{margin-left:8px;font-size:12px;font-weight:700;color:#5f5157}
-.cp-note{margin-top:4px;font-size:12px;line-height:1.4;font-weight:700;color:#7a3a4e}
-.cp-pill{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:46px;height:28px;border:1px solid #d6bfc8;border-radius:14px;background:#fff;color:var(--rose-d);font-size:13px;font-weight:700}
 .ab-edit-row{margin-top:20px;display:flex;justify-content:center;gap:18px}
 .ab-edit-row .edit,.ab-edit-row .link{font-size:13px;color:#65565c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
 .ab-footer-note{margin:12px 4px 0;text-align:center;color:#7e7378;font-size:11px;line-height:1.65}
@@ -145,8 +138,6 @@ h1,h2,h3,.h{text-align:center}
 /* HPBへ移動中の表示（/vt-quiz-measure.js が is-opening を付ける） */
 a.is-opening,a[aria-busy="true"]{pointer-events:none;display:flex;align-items:center;justify-content:center;gap:8px}
 a.ab-primary.is-opening{background:var(--rose-d);box-shadow:inset 0 2px 5px rgba(58,47,53,.24);font-size:15px}
-a.cp.is-opening{color:var(--rose-d);font-weight:800;font-size:14px}
-a.cp.is-opening .hpb-opening-spinner{border-color:rgba(176,77,108,.3);border-top-color:var(--rose)}
 .hpb-opening-spinner{width:1em;height:1em;flex:none;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:hpb-opening-spin .7s linear infinite}
 @keyframes hpb-opening-spin{to{transform:rotate(360deg)}}
 </style></head><body><div class="wrap">
@@ -156,7 +147,7 @@ a.cp.is-opening .hpb-opening-spinner{border-color:rgba(176,77,108,.3);border-top
  <div class="hx">
   <div class="ba-split">
    <div class="ba-col ba-before"><img src="/qa/assets/split-kuse-before.jpg" alt="施術前" width="720" height="1080"></div>
-   <div class="ba-col ba-after"><video autoplay muted loop playsinline preload="auto" poster="/qa/assets/after_poster_7s.jpg" width="720" height="1280" aria-label="施術後"><source src="/qa/assets/after_loop_7s.webm" type="video/webm"><source src="/qa/assets/after_loop_7s.mp4" type="video/mp4"></video></div>
+   <div class="ba-col ba-after"><img src="/qa/assets/after_poster_7s.jpg" alt="施術後" width="720" height="1280"></div>
   </div>
   <div class="hx-shade"></div>
   <div class="hx-catch"><h1 data-ad-h1>アイロンいらずの<em>サラサラ髪へ</em></h1></div>
@@ -266,17 +257,9 @@ a.cp.is-opening .hpb-opening-spinner{border-color:rgba(176,77,108,.3);border-top
   </section>
   <u class="tolink" data-goto="shuku-result">くせも伸ばしたい方は 縮毛矯正（¥25,000）を見る</u>
 
-  <h2 class="ab-other-title">他のクーポンもあります</h2>
-  <div class="cp-list">
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000010984537&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_list_cut_shuku" data-destination-type="reservation" data-coupon-id="CP00000010984537"><span class="cp-tag">増田限定</span><h3 class="cp-name">カット＋美髪縮毛矯正</h3><p class="cp-price">¥33,000<small>約3時間半</small></p><span class="cp-pill">選ぶ</span></a>
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011136562&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_list_bleach_cut" data-destination-type="reservation" data-coupon-id="CP00000011136562"><span class="cp-tag">増田限定</span><h3 class="cp-name">ブリーチ専用オリジナル<br>髪質改善+カット</h3><p class="cp-price">¥22,000<small>約2時間</small></p><span class="cp-pill">選ぶ</span></a>
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011198910&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_list_kaishitsu_color" data-destination-type="reservation" data-coupon-id="CP00000011198910"><span class="cp-tag">ひゅう限定</span><h3 class="cp-name">髪質改善カラー</h3><p class="cp-price">¥15,000<small>約1時間半</small></p><span class="cp-pill">選ぶ</span></a>
-  </div>
-
   <div class="ab-edit-row"><span class="edit" role="button">回答を変える</span><p class="link">診断を閉じてLPを見る</p></div>
   <div class="ab-footer-note">
    <span class="nb">※髪質改善トリートメント¥9,900：</span><span class="nb">新規限定・約1時間半・</span><span class="nb">ロング料金がかかる場合あり</span><br>
-   <span class="nb">※増田限定カット＋美髪縮毛矯正：</span><span class="nb">ロング+¥1,100〜</span><br>
    <span class="nb">※診断は目安です。当日のカウンセリングで</span><span class="nb">変わることがあります</span>
   </div>
  </div>
@@ -301,19 +284,9 @@ a.cp.is-opening .hpb-opening-spinner{border-color:rgba(176,77,108,.3);border-top
    </div>
   </section>
 
-  <h2 class="ab-other-title">他のクーポンもあります</h2>
-  <div class="cp-list">
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011500377&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_kaishitsu" data-destination-type="reservation" data-coupon-id="CP00000011500377"><span class="cp-tag">新規限定</span><h3 class="cp-name">髪質改善トリートメント</h3><p class="cp-price">¥9,900<small>約1時間半</small></p><p class="cp-note">※髪質改善では、くせは伸びません。</p><span class="cp-pill">選ぶ</span></a>
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000010984537&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_cut_shuku" data-destination-type="reservation" data-coupon-id="CP00000010984537"><span class="cp-tag">増田限定</span><h3 class="cp-name">カット＋美髪縮毛矯正</h3><p class="cp-price">¥33,000<small>約3時間半</small></p><span class="cp-pill">選ぶ</span></a>
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011136562&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_bleach_cut" data-destination-type="reservation" data-coupon-id="CP00000011136562"><span class="cp-tag">増田限定</span><h3 class="cp-name">ブリーチ専用オリジナル<br>髪質改善+カット</h3><p class="cp-price">¥22,000<small>約2時間</small></p><span class="cp-pill">選ぶ</span></a>
-   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011198910&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_kaishitsu_color" data-destination-type="reservation" data-coupon-id="CP00000011198910"><span class="cp-tag">ひゅう限定</span><h3 class="cp-name">髪質改善カラー</h3><p class="cp-price">¥15,000<small>約1時間半</small></p><span class="cp-pill">選ぶ</span></a>
-  </div>
-
   <div class="ab-edit-row"><span class="edit" role="button">回答を変える</span><p class="link">診断を閉じてLPを見る</p></div>
   <div class="ab-footer-note">
    <span class="nb">※縮毛矯正¥25,000：新規限定・約3時間半・</span><span class="nb">担当おまかせ・ロング+¥1,100〜・</span><span class="nb">他クーポン併用不可</span><span data-offer-benefit>・<span class="nb">1月7日（木）23:59までのご予約・</span><span class="nb">1月末までのご来店</span></span><br>
-   <span class="nb">※髪質改善トリートメント¥9,900：</span><span class="nb">新規限定・約1時間半・</span><span class="nb">ロング料金がかかる場合あり</span><br>
-   <span class="nb">※増田限定カット＋美髪縮毛矯正：</span><span class="nb">ロング+¥1,100〜</span><br>
    <span class="nb">※診断は目安です。当日のカウンセリングで</span><span class="nb">変わることがあります</span>
   </div>
  </div>
