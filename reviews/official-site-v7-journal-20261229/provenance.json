@@ -1,0 +1,57 @@
+{
+  "model": "claude-opus-5-5",
+  "change": "official-site-v7-journal-20261229",
+  "date": "2026-12-29",
+  "status": "pending_quality_check",
+  "files": {
+    "apps/official-site/assets/IMG_4112_1.jpg": "96d62f3c2fcf413191b4c903104d2728311bb949623843149ef8dbd0df2d4fb2",
+    "apps/official-site/assets/IMG_4117_3.jpg": "919719d6d0011a096b2ebe699c055244b4d52dbfb616504d291f7d4f09d3053b",
+    "apps/official-site/assets/IMG_4118_2.jpg": "c8e3f5674eb6f60b6a7be29a35e790c49f9b8fd9b474bdadcc61c0bc42f5fabc",
+    "apps/official-site/assets/case1-after-wide.jpg": "467bd91840f38f8dc61ba23b9f61e3f016b605a6a77161cf0411bf9b50210717",
+    "apps/official-site/assets/case1-before-wide.jpg": "d1691cf50317171edd8f5d9ff16aa1a62dcaa2b4754bdc39356740b8f114ae1b",
+    "apps/official-site/assets/interior-01.jpg": "e0e7d6c6986f1768490daf5842dbf20ee6702d9667bd6c6b940b4d674392ff1a",
+    "apps/official-site/assets/interior-02.jpg": "808b154d82c2842de2ef0469592475c93f42e219b35e698aa307dd1c04ac81d0",
+    "apps/official-site/assets/style-straight-brown.jpg": "2f31189cbbda20fb596a2cf6f4e2bacac2dfdf1d93244b980a65745a155e2e31",
+    "apps/official-site/assets/style-wine-red.jpg": "e4e28b3d3fdaad676613e4a37f6af4e8169ee5ffe78df36f78579195b419f08a",
+    "apps/official-site/assets/stylist-01.jpg": "d9de76d709046faa7054922724a420c9bddefb9f6d39e71f1822786b228a012b",
+    "apps/official-site/assets/stylist-02.jpg": "0f1f78f22812cc7c132516ed971435dc7bb0fa7e608f26196ce8c80e8ebb3dce",
+    "apps/official-site/index.html": "ec01af71f4456c9a065654006902802ba56586513a84116feb59eaf96743be91",
+    "apps/official-site/styles.css": "e6776ada92d89f03a4e4db6d710ec224d0623deedf3fd7d4733bbf5210c3e2a1",
+    "apps/owned-media/index.html": "fe5f4caf94f56291586dc3d83519e3c9381266f643b2f59820c6a0dd8e1837d2",
+    "apps/owned-media/journal/assets/IMG_4112_1.jpg": "96d62f3c2fcf413191b4c903104d2728311bb949623843149ef8dbd0df2d4fb2",
+    "apps/owned-media/journal/assets/IMG_4117_3.jpg": "919719d6d0011a096b2ebe699c055244b4d52dbfb616504d291f7d4f09d3053b",
+    "apps/owned-media/journal/assets/IMG_4118_2.jpg": "c8e3f5674eb6f60b6a7be29a35e790c49f9b8fd9b474bdadcc61c0bc42f5fabc",
+    "apps/owned-media/journal/assets/case1-after-wide.jpg": "467bd91840f38f8dc61ba23b9f61e3f016b605a6a77161cf0411bf9b50210717",
+    "apps/owned-media/journal/assets/case1-before-wide.jpg": "d1691cf50317171edd8f5d9ff16aa1a62dcaa2b4754bdc39356740b8f114ae1b",
+    "apps/owned-media/journal/assets/interior-02.jpg": "808b154d82c2842de2ef0469592475c93f42e219b35e698aa307dd1c04ac81d0",
+    "apps/owned-media/journal/assets/v4-result-kuse.jpg": "06c2879d16c06bbb7c89222d764b9b765bcf2112594ced970d55d29222810778",
+    "apps/owned-media/journal/color-and-straightening/index.html": "7751f1931cf103ab9d21b4396818cf785821d36c51ab5b742015eb060249785d",
+    "apps/owned-media/journal/styles.css": "8102459f7fbf88153b1741c401e14db3c3026aee652232f5fd37fad8ee12a0dd",
+    "apps/owned-media/sitemap.xml": "691a5cdc158335275148a3754faf4cf07ccd1b288a84136685d5dc5f75ac66bb",
+    "scripts/build.py": "d03c25886e27dd4a3811d6e824df3aaa98ad5e09bf675ebffdf9889b9369ba33",
+    "shared/journal-measurement.js": "79ccbbcf63d375e5566e4cf8526865495672931ea59ad160383f1c46fa163bde",
+    "tests/test_journal_measurement.js": "a7464c0b9ad3fd43318a5ab8f0132c113dd6f64d1a68800d2c4331c0a3c72878"
+  },
+  "asset_origin": {
+    "description": "写真（*.jpg）はClaudeが新規生成したものではなく、公開済みのサロン写真をClaudeがコピーしたものです。",
+    "type": "copied_published_salon_photos"
+  },
+  "shared_component_origin": {
+    "file": "shared/journal-measurement.js",
+    "description": "AIO担当側でClaude Opus（claude-opus-5-5）が制作した統一版を無変更で採用しています。",
+    "type": "adopted_unmodified"
+  },
+  "local_checks": {
+    "note": "制作者によるローカル検証結果です。STANDARD_QC_FLOW_v2の品質チェック記録ではありません。",
+    "check_sensitive": "pass",
+    "build_preview": "pass",
+    "unittest": { "passed": 27, "total": 27 },
+    "journal_measurement_tests": { "passed": 39, "total": 39 },
+    "browser": {
+      "viewports_checked": ["390x844", "375x667", "1440x900"],
+      "image_clipping": 0,
+      "horizontal_scroll": 0,
+      "console_errors": 0
+    }
+  }
+}

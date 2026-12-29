@@ -72,6 +72,19 @@ def public_config(mode):
     return config
 
 
+def journal_config(mode):
+    """JOURNAL記事計測の設定（LP用の VT_CONFIG とは別ファイル）。
+
+    本番モードかつ ENABLE_JOURNAL_TRACKING=true のときだけ有効にする（送信先は計測側の既定値）。
+    プレビュー・未有効時は無効（＝送信しない）。
+    """
+    enabled = mode == "production" and os.environ.get("ENABLE_JOURNAL_TRACKING") == "true"
+    return (
+        "/* JOURNAL記事計測の設定（ビルド時に生成）。 */\n"
+        "window.VISION_JOURNAL_ENABLED = " + ("true" if enabled else "false") + ";\n"
+    )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["preview", "production"], required=True)
@@ -116,8 +129,22 @@ def main():
     if tracking.is_symlink():
         raise SystemExit("シンボリックリンクは公開できません。")
     shutil.copyfile(tracking, shared_out / "tracking.js")
+    # JOURNAL記事のビュー単位計測（LP計測とは別ファイル）。存在する場合だけ公開する。
+    journal = ROOT / "shared" / "journal-measurement.js"
+    if journal.is_symlink():
+        raise SystemExit("シンボリックリンクは公開できません。")
+    if journal.is_file():
+        shutil.copyfile(journal, shared_out / "journal-measurement.js")
+    # オウンドメディアのサイトマップ（.xml は通常の公開対象外のため個別に扱う）。
+    sitemap = ROOT / "apps" / "owned-media" / "sitemap.xml"
+    if sitemap.is_symlink():
+        raise SystemExit("シンボリックリンクは公開できません。")
+    if sitemap.is_file():
+        (out / "owned-media").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(sitemap, out / "owned-media" / "sitemap.xml")
     config = json.dumps(public_config(args.mode), ensure_ascii=True).replace("<", "\\u003c")
     (shared_out / "config.js").write_text("window.VT_CONFIG = " + config + ";\n", encoding="utf-8")
+    (shared_out / "journal-config.js").write_text(journal_config(args.mode), encoding="utf-8")
 
     youtube = out / "lp" / "youtube"
     if youtube.is_dir():
