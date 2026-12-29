@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "variant_id": "AD_LP_SIMPLE_YT_V1",
-  "status": "draft",
+  "status": "scheduled",
   "created_jst": "2026-12-29",
   "description": "Meta広告LP（/）のB案。/yt/（YT_LP_V1）の構成・見た目を土台に、広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版。結果画面に他のクーポン一覧は載せず、HPB導線は A と同じ4つだけ（1テストに1テーマ：A との差はシンプル化だけ）。診断4問・結果の振り分け・期限表示・計測の発火は QA_V3_HERO_A と同じ。",
   "source_file": "apps/lp/b/index.html",
@@ -18,7 +18,7 @@
     "path": "/",
     "theme": "lp_structure_simple_yt_base",
     "primary_metric": "hpb_click_rate",
-    "status": "draft",
+    "status": "scheduled",
     "arms": {
       "A": "QA_V3_HERO_A",
       "B": "AD_LP_SIMPLE_YT_V1"
@@ -29,7 +29,7 @@
       "end": "2027-01-15",
       "source": "docs/ab-test-week1-schedule.md（第1回7日ABテスト枠。1/8 の通常版切替日とは重ねない）"
     },
-    "notes": "ab/tests.json には未登録（稼働中の meta_20261230_aa_validation を変えないため）。A/A 検証の完了とオーナーOKの後に、この定義を ab/tests.json と Worker の AB_TESTS に追加する。広告・予算の変更とは別日に開始する。"
+    "notes": "ab/tests.json に scheduled で登録。開始は 2027-01-09T00:00:00+09:00、終了は 2027-01-15T23:59:59+09:00。稼働中の meta_20261230_aa_validation は 2027-01-04 まで変更しない。広告・予算の変更とは別日に開始する。"
   },
   "parity_with_arm_a": {
     "quiz_measure_script": "/vt-quiz-measure.js（A と同じ読み込み順）",
