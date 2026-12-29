@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "variant_id": "AD_LP_SIMPLE_YT_V1",
+  "status": "draft",
+  "created_jst": "2026-12-29",
+  "description": "Meta広告LP（/）のB案。/yt/（YT_LP_V1）の構成・見た目を土台に、広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版。診断4問・結果の振り分け・期限表示・計測の発火は QA_V3_HERO_A と同じ。",
+  "source_file": "apps/lp/b/index.html",
+  "preview_path": "/lp/b/",
+  "lp_channel": "meta",
+  "path": "/",
+  "arm_cookie": "vt_ab_arm_meta",
+  "page_meta_vt_lp_variant": "QA_V3_HERO_A",
+  "page_meta_note": "ページ内の meta vt-lp-variant は QA_V3_HERO_A のまま変えない。/vt-quiz-measure.js の4問版判定（回答コード・lp_version）を A と同じにするため。A/B の判定はサーバー側の Cookie（vt_ab_arm_meta）と experiments の arms から決まる variant_id で行い、X-VT-LP-Route に AD_LP_SIMPLE_YT_V1 を出す。",
+  "reserved_variant_ids_not_to_reuse": ["QA_V3_HERO_A", "QA_V3_HERO_B", "YT_LP_V1"],
+  "proposed_experiment": {
+    "test_id": "meta_20270109_simple_yt_base",
+    "lp_channel": "meta",
+    "path": "/",
+    "theme": "lp_structure_simple_yt_base",
+    "primary_metric": "hpb_click_rate",
+    "status": "draft",
+    "arms": {
+      "A": "QA_V3_HERO_A",
+      "B": "AD_LP_SIMPLE_YT_V1"
+    },
+    "staff_policy": "meta_lp_approved_stylists_only",
+    "planned_window_jst": {
+      "start": "2027-01-09",
+      "end": "2027-01-15",
+      "source": "docs/ab-test-week1-schedule.md（第1回7日ABテスト枠。1/8 の通常版切替日とは重ねない）"
+    },
+    "notes": "ab/tests.json には未登録（稼働中の meta_20261230_aa_validation を変えないため）。A/A 検証の完了とオーナーOKの後に、この定義を ab/tests.json と Worker の AB_TESTS に追加する。広告・予算の変更とは別日に開始する。"
+  },
+  "parity_with_arm_a": {
+    "quiz_measure_script": "/vt-quiz-measure.js（A と同じ読み込み順）",
+    "data_screen": ["hero", "q1", "q2", "q3", "q4", "loading", "shuku-result", "kaishitsu-result"],
+    "shared_track_ids": ["hero_reservation", "story_reservation", "result_shuku_reservation", "result_kaishitsu_reservation"],
+    "b_only_track_ids": [
+      "result_shuku_list_kaishitsu",
+      "result_shuku_list_cut_shuku",
+      "result_shuku_list_bleach_cut",
+      "result_shuku_list_kaishitsu_color",
+      "result_kaishitsu_list_cut_shuku",
+      "result_kaishitsu_list_bleach_cut",
+      "result_kaishitsu_list_kaishitsu_color"
+    ],
+    "hpb_utm": "HPBリンクに UTM を付けない（A と同じ）",
+    "seasonal_offer": "vt-seasonal-offer の script と css は A と同一。1/8 0:00 以降の切替も A と同じ",
+    "lp_event_beacon": "A（apps/lp/meta/index.html）にも B にも /api/lp-event の送信はない。A に追加するときは同じ変更で B にも追加する",
+    "known_difference": "OfferView（.ticket.inres の表示）は、B では縮毛結果の最初の画面に入るため A より早く発火しやすい。主指標 hpb_click_rate には影響しない"
+  },
+  "worker_requirements": [
+    "本番Worker（visiontokyo-lp-v2）で、assignArm() の variantId が AD_LP_SIMPLE_YT_V1 のとき、パス / のレスポンスとして apps/lp/b/index.html の内容を返す振り分けを追加する（QA_V3_HERO_A は今の apps/lp/meta/index.html のまま）。",
+    "X-VT-LP-Route に variant_id、X-VT-AB に test_id:arm を出し、Vary: Cookie を付ける（applyAbResponseHeaders を使う）。",
+    "B の HTML は / で返しても、画像・動画は絶対パス /qa/assets/...、計測は /vt-quiz-measure.js を参照するので、追加の静的ファイルは不要。",
+    "AB_KILL_SWITCH=1 または AB_ENABLED が true 以外のときは、全員に A（QA_V3_HERO_A）を返す（既存の assignArm の挙動）。",
+    "/api/quiz-event が button_id を許可リストで絞っている場合は、b_only_track_ids を追加する。"
+  ],
+  "activation": {
+    "requires_owner_approval": true,
+    "rule": "有効化（ab/tests.json への追加、Worker の AB_TESTS 更新、status を draft から running へ変更、AB_ENABLED=true）はオーナーOK後のみ。Worker の isTestActive() は status=running だけを本番テストとして扱う（draft は A/A 検証用の allowDraftForAa のときだけ）。このファイルの追加だけでは本番の挙動は変わらない。",
+    "prerequisites": [
+      "meta_20261230_aa_validation の A/A 検証完了（50/50 割当・ボット除外・SRM 45:55 以内）",
+      "B案の品質チェック（STANDARD_QC_FLOW_v2 80点以上、390×844・375×667）合格",
+      "390×844 の A/B 比較画像と1テーマ設計図のオーナー承認"
+    ]
+  }
+}

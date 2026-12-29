@@ -1,0 +1,22 @@
+{
+  "model": "claude-opus",
+  "generator": "claude-opus-5-5",
+  "run_tag": "opus-20261229-ad-lp-simple-yt-base",
+  "generated_at_jst": "2026-12-29T12:00:00+09:00",
+  "branch": "feat/ad-lp-simple-yt-base",
+  "hypothesis": "Meta広告LP（/）を、/yt/ の構成を土台に広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版（B案 AD_LP_SIMPLE_YT_V1）にすると、文字が減って予約の迷いが減り、HPBクリック率が上がる。",
+  "files": {
+    "apps/lp/b/index.html": "72399a7b6e6e491a55ef9cb98cdfc742d1d960a8d7a08478c7f5866bdeeedf4d",
+    "ab/variants/meta_simple_yt_base/variant.json": "ba3a9e0f6c627b978ef447caf4818bdd1ca34235c7758a5b76f2e6e7257ea2e8"
+  },
+  "grok_manual_edits": 0,
+  "author_self_check": {
+    "viewports_checked": [
+      "390x844",
+      "375x667"
+    ],
+    "measurement_test_param": true,
+    "event_sequence_matches_arm_a": true,
+    "note": "制作者の自己確認。正式な品質チェック（qc.json）は品質チェック担当が作成する。"
+  }
+}

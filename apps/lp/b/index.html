@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta name="vt-lp-variant" content="QA_V3_HERO_A">
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アイロンいらずのサラサラ髪へ｜VISION TOKYO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* 広告LP B案（/yt/ の構成・見た目を土台にしたシンプル版）。計測の契約は今の / （QA_V3_HERO_A）と同じ。 */
+:root{--ff:"M PLUS 1p","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;--ink:#30262b;--rose:#b04d6c;--rose-d:#8e3553;--rose-l:#c9607f;--blush:#fde9ef;--line:#f0dce4;--grey:#6f6469;--bg:#fff8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:var(--ff);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a,button,u,[role="button"]{-webkit-tap-highlight-color:transparent}
+.wrap{width:100%;max-width:480px;margin:0 auto;background:var(--bg);overflow-x:hidden}
+h1,h2,h3,.h{text-align:center}
+
+/* 1画面ずつ表示（表示中だけ is-on） */
+.phone{display:none;width:100%}
+#screen-hero.is-on,.phone.r.is-on{display:block}
+.phone.q.is-on{display:flex}
+
+/* ===== ファーストビュー（/yt/ と同じ） ===== */
+.hx{position:relative;width:100%;height:clamp(280px,calc(100vh - 370px),476px);height:clamp(280px,calc(100dvh - 370px),476px);overflow:hidden;background:#222}
+.ba-split{display:flex;height:100%;gap:3px;background:#222}
+.ba-col{flex:1;min-width:0;height:100%;overflow:hidden;position:relative;background:#1a1a1a}
+.ba-col img{position:absolute;left:50%;max-width:none;height:auto}
+.ba-before img{width:331px;top:0;transform:translateX(calc(-50% - 18px))}
+.ba-after video{position:absolute;left:50%;max-width:none;width:400px;height:auto;top:-159px;transform:translateX(-50%)}
+.hx-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.37) 0,rgba(0,0,0,.1) 129px,rgba(0,0,0,0) 252px,rgba(0,0,0,.35) 100%)}
+.hx-catch{position:absolute;left:12px;right:12px;top:11px;z-index:4;text-align:center}
+.hx-catch h1{font-size:33px;line-height:1.25;font-weight:900;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}
+.hx-catch h1 em{display:block;font-style:normal;font-size:32px;color:#ffd1de;white-space:nowrap}
+.lab2{position:absolute;z-index:4;top:min(166px,48%);background:rgba(58,47,53,.8);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;border-radius:999px;padding:2px 10px}
+.lab2.l{left:12px}.lab2.r{left:calc(50% + 13px)}
+.same{position:absolute;z-index:4;left:50%;bottom:40px;transform:translateX(-50%);background:#fff;color:var(--rose);font-size:15px;font-weight:800;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.kbn{position:absolute;z-index:4;right:8px;bottom:8px;font-size:10px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px;pointer-events:none}
+
+/* 期限表示 */
+.dl{margin:12px 14px 0;padding:8px 10px;background:#fff;border:1.5px solid var(--rose);border-radius:14px;text-align:center}
+.dl-k{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--rose);border-radius:999px;padding:1px 12px}
+.dl-d{margin-top:3px;font-size:18px;font-weight:900;line-height:1.3;color:var(--rose-d)}
+.dl-d:empty{display:none}
+
+/* 診断入口（Q1） */
+.q1box{margin:12px 14px 0;padding:10px 12px 12px;background:#fff;border:2px solid #d06a8a;border-radius:16px;box-shadow:0 8px 20px rgba(201,96,127,.18);text-align:center}
+.q1box .k{font-size:12px;font-weight:900;color:#a3405f}
+.q1box .q{margin:2px 0 8px;font-size:17px;font-weight:900}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v4o{min-height:46px;border-radius:12px;border:none;background:linear-gradient(180deg,#fff,#fdeef3);box-shadow:0 2px 0 #f0cbd8,0 0 0 1.5px #f0cbd8 inset;font-size:min(14px,3.6vw);font-weight:900;color:var(--ink);cursor:pointer;padding:4px 2px}
+.v4o:active,.v4o.on{background:#fbdbe5;box-shadow:0 0 0 2px var(--rose) inset}
+.sublink{display:block;width:max-content;max-width:100%;margin:0 auto;padding:10px 8px 2px;text-align:center;font-size:12.5px;font-weight:700;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+
+/* セクション */
+.sc{padding:26px 16px 4px}
+.sc .h{font-size:20px;font-weight:800;line-height:1.35;margin-bottom:10px}
+.sc .h small{display:block;font-size:12px;font-weight:800;color:var(--rose);letter-spacing:.06em}
+.nb{display:inline-block;white-space:nowrap}
+.pic{position:relative;overflow:hidden;border-radius:18px;background:#eee}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover}
+.pic45{aspect-ratio:4/5}
+.vnote{margin-top:4px;text-align:right;font-size:10px;color:var(--grey)}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vg .pic{aspect-ratio:9/16;border-radius:12px;background:#2a2428}
+.vg .pic video{object-fit:contain;background:#2a2428}
+.vg .cap{margin-top:4px;text-align:center;font-size:12px;font-weight:800}
+.score{text-align:center;font-size:40px;font-weight:900;color:var(--rose);line-height:1.1}
+.score small{display:block;font-size:12px;font-weight:700;color:var(--grey)}
+.say{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.6;text-align:center}
+.say small{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--grey)}
+.src{margin-top:6px;text-align:center;font-size:10.5px;color:var(--grey)}
+.again{margin-top:26px;padding:22px 14px 8px;background:linear-gradient(180deg,var(--bg),var(--blush))}
+.again .dl{margin:0 0 12px}
+.again .pic{aspect-ratio:4/3;margin-bottom:4px}
+.again .pic img{object-position:50% 30%}
+.again .vnote{margin-bottom:12px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:10px 12px;border:none;border-radius:999px;background:linear-gradient(180deg,#c9607f,#b04d6c);box-shadow:0 8px 20px rgba(176,77,108,.28);color:#fff;font-size:17px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.memo{margin:22px 16px 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.memo .h{font-size:15px;font-weight:800;margin-bottom:6px}
+.memo ul{list-style:none;font-size:12.5px;line-height:1.6;text-align:center}
+.foot{padding:16px 16px 28px;text-align:center;font-size:11px;color:var(--grey)}
+
+/* ===== 診断 Q1〜Q4（/yt/ の見た目） ===== */
+.phone.q{min-height:100vh;min-height:100dvh;flex-direction:column;background:#fffafb}
+.qtop{padding:16px 20px 0}
+.qnav{display:flex;align-items:center;justify-content:space-between}
+.qnav .back,.qnav .close{font-size:22px;line-height:1;color:var(--grey);padding:6px 10px;cursor:pointer}
+.qnav .n{font-size:15px;font-weight:800;color:var(--rose);background:var(--blush);border-radius:999px;padding:2px 14px}
+.prog{display:flex;gap:5px;margin-top:12px}
+.prog i{flex:1;height:6px;border-radius:9px;background:#f4e6eb}
+.prog i.on{background:var(--rose-l)}
+.qbody{flex:1;padding:24px 20px 0}
+.qbody .q{font-size:25px;font-weight:800;line-height:1.35;margin-bottom:18px;text-align:center}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:8px 18px;background:#fff;border:2px solid var(--line);border-radius:22px;font-size:17px;font-weight:800;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(176,77,108,.05)}
+.opt .ring{flex:none;position:relative;width:24px;height:24px;margin-left:auto;border-radius:50%;border:2px solid #e8d4dc;background:#fff}
+.opt.soft{background:#fbf6f8;color:#6d6269;box-shadow:none}
+.opt.sel{background:var(--blush);border-color:var(--rose)}
+.opt.sel .ring{background:var(--rose);border-color:var(--rose)}
+.opt.sel .ring:after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+/* Q1の「カット」は今の / と同じく非表示（回答コードの順番を保つためDOMには残す） */
+#screen-q1 .opts .opt:nth-child(4){display:none}
+.qfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 22px;font-size:12px;color:#8f8389}
+.qfoot u{text-underline-offset:3px;cursor:pointer;padding:6px 0}
+.phone.r.loading.is-on{display:flex}
+.loading{min-height:100vh;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;padding:30px;background:linear-gradient(170deg,#fffafb,var(--blush));text-align:center}
+.orb{width:120px;height:120px;margin-bottom:24px;border-radius:50%;background:conic-gradient(from 200deg,#c9607f 0 72%,#f6dfe7 72% 100%);display:flex;align-items:center;justify-content:center}
+.orb div{width:98px;height:98px;border-radius:50%;background:#fffafb}
+.loading p{font-size:21px;font-weight:800;line-height:1.5}
+
+/* ===== 診断結果（/yt/ の結果カード） ===== */
+.ab-result{width:100%;max-width:390px;margin:0 auto;padding:12px 10px 24px;text-align:center}
+.ab-head{margin:0 0 10px}
+.ab-thanks{font-size:19px;font-weight:800;line-height:30px}
+.ab-reply{margin-top:2px;font-size:12.5px;font-weight:700;color:var(--grey);line-height:1.5}
+.ab-main{background:#fff;border:2px solid var(--rose);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(110,50,75,.10)}
+.ab-main .pic{width:100%;aspect-ratio:4/5;max-height:max(260px,calc(100vh - 370px));max-height:max(260px,calc(100dvh - 370px));border-radius:0;background:#2a2428}
+.pic .tag{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.92);color:var(--rose-d);font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.ab-main-body{padding:14px 8px 16px}
+.ab-main h2{font-size:min(24px,6.2vw);line-height:1.35;font-weight:800}
+.ab-price{margin:4px 0 2px;line-height:1.15;white-space:nowrap}
+.ab-price span{font-size:42px;font-weight:800;letter-spacing:-.03em;color:#a94465}
+.ab-cond{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--rose-d)}
+.ab-warn{margin:-4px 0 12px;font-size:13px;font-weight:800;color:#7a3a4e}
+.ab-main .dl{margin:0 4px 12px;padding:6px 8px}
+.ab-main .dl-d{font-size:16px}
+.ab-primary{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0 4px;border-radius:30px;background:linear-gradient(180deg,#c9607f,#b04d6c);box-shadow:0 8px 20px rgba(176,77,108,.28);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+.ab-staff{margin-top:8px;font-size:12px;font-weight:700;color:var(--grey)}
+.tolink{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:var(--rose);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ab-other-title{font-size:19px;line-height:1.3;font-weight:800;margin:24px 0 10px}
+.cp-list{display:flex;flex-direction:column;gap:10px}
+.cp{position:relative;display:block;padding:12px 64px 12px 14px;background:#fff;border:1px solid #e6d6dc;border-radius:12px;color:var(--ink);text-decoration:none;text-align:left}
+.cp-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--rose-d);background:var(--blush);border-radius:999px;padding:1px 9px}
+.cp-name{margin-top:4px;font-size:15.5px;line-height:1.4;font-weight:800;text-align:left}
+.cp-price{margin-top:4px;font-size:22px;line-height:1.15;font-weight:800;color:#93394f;white-space:nowrap}
+.cp-price small{margin-left:8px;font-size:12px;font-weight:700;color:#5f5157}
+.cp-note{margin-top:4px;font-size:12px;line-height:1.4;font-weight:700;color:#7a3a4e}
+.cp-pill{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:46px;height:28px;border:1px solid #d6bfc8;border-radius:14px;background:#fff;color:var(--rose-d);font-size:13px;font-weight:700}
+.ab-edit-row{margin-top:20px;display:flex;justify-content:center;gap:18px}
+.ab-edit-row .edit,.ab-edit-row .link{font-size:13px;color:#65565c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
+.ab-footer-note{margin:12px 4px 0;text-align:center;color:#7e7378;font-size:11px;line-height:1.65}
+
+/* HPBへ移動中の表示（/vt-quiz-measure.js が is-opening を付ける） */
+a.is-opening,a[aria-busy="true"]{pointer-events:none;display:flex;align-items:center;justify-content:center;gap:8px}
+a.ab-primary.is-opening{background:var(--rose-d);box-shadow:inset 0 2px 5px rgba(58,47,53,.24);font-size:15px}
+a.cp.is-opening{color:var(--rose-d);font-weight:800;font-size:14px}
+a.cp.is-opening .hpb-opening-spinner{border-color:rgba(176,77,108,.3);border-top-color:var(--rose)}
+.hpb-opening-spinner{width:1em;height:1em;flex:none;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:hpb-opening-spin .7s linear infinite}
+@keyframes hpb-opening-spin{to{transform:rotate(360deg)}}
+</style></head><body><div class="wrap">
+
+<!-- ===================== LP本体（hero） ===================== -->
+<main class="phone is-on" id="screen-hero" data-screen="hero" data-kind="customer">
+ <div class="hx">
+  <div class="ba-split">
+   <div class="ba-col ba-before"><img src="/qa/assets/split-kuse-before.jpg" alt="施術前" width="720" height="1080"></div>
+   <div class="ba-col ba-after"><video autoplay muted loop playsinline preload="auto" poster="/qa/assets/after_poster_7s.jpg" width="720" height="1280" aria-label="施術後"><source src="/qa/assets/after_loop_7s.webm" type="video/webm"><source src="/qa/assets/after_loop_7s.mp4" type="video/mp4"></video></div>
+  </div>
+  <div class="hx-shade"></div>
+  <div class="hx-catch"><h1 data-ad-h1>アイロンいらずの<em>サラサラ髪へ</em></h1></div>
+  <span class="lab2 l">BEFORE</span><span class="lab2 r">AFTER</span>
+  <span class="same">乾かしただけの仕上がり例</span>
+  <span class="kbn">※仕上がりには個人差があります</span>
+ </div>
+
+ <div class="dl" id="deadline-top">
+  <span class="dl-k" data-offer-name>年末年始にご予約の方限定</span>
+  <p class="dl-d" data-offer-deadline>1月7日（木）23:59 予約受付まで</p>
+ </div>
+
+ <div class="q1box" id="quiz-entry">
+  <p class="k">4問・30秒であなたに合うクーポンがわかる</p>
+  <p class="q">Q1. いちばん気になるのは？</p>
+  <div class="g2">
+   <button type="button" class="v4o" data-i="0">くせ・広がり</button>
+   <button type="button" class="v4o" data-i="1">パサつき・ツヤ不足</button>
+   <button type="button" class="v4o" data-i="2">ブリーチ後の手触り</button>
+   <button type="button" class="v4o" data-i="4">まだ分からない</button>
+  </div>
+  <div class="cta" data-start-quiz data-v4-hidden style="display:none">診断をはじめる</div>
+ </div>
+ <a class="sublink" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="hero_reservation" data-destination-type="reservation" data-coupon-id="CP00000011498303">診断せずにクーポンで予約する</a>
+
+ <section class="sc" id="sec-kuse">
+  <h2 class="h"><small>くせが強い方の施術例</small>強いくせも、<span class="nb">手で乾かすだけの髪へ。</span></h2>
+  <div class="pic pic45"><video src="/qa/assets/lp-a-kuse-b3.mp4" poster="/qa/assets/lp-a-kuse-b3-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="くせが強い方の縮毛矯正の施術例"></video></div>
+  <p class="vnote">※仕上がりには個人差があります</p>
+ </section>
+
+ <section class="sc" id="sec-sns">
+  <h2 class="h"><small>SNS総フォロワー20万人以上</small>SNSで話題の仕上がり</h2>
+  <div class="vg">
+   <div><div class="pic"><video src="/qa/assets/v4-sns-1.mp4" poster="/qa/assets/v4-sns-1.jpg" playsinline controls preload="none" data-v4-video="fr_long" aria-label="フランス人ロングの仕上がり"></video></div><p class="cap">フランス人ロング</p></div>
+   <div><div class="pic"><video src="/qa/assets/v4-sns-2.mp4" poster="/qa/assets/v4-sns-2.jpg" playsinline controls preload="none" data-v4-video="kawakashita" aria-label="乾かしただけの仕上がり"></video></div><p class="cap">乾かしただけ</p></div>
+  </div>
+  <p class="vnote">フォロワー数は2026年12月時点。※仕上がりには個人差があります</p>
+ </section>
+
+ <section class="sc" id="sec-voice">
+  <h2 class="h"><small>お客様の声</small>渋谷でツヤ髪になれる<br>縮毛矯正サロン</h2>
+  <p class="score">★4.93<small>ホットペッパー口コミ</small></p>
+  <p class="say">汗をかいてもうねらなくて<br>ちゅるちゅるで超快適です！！！<small>20代前半のお客様｜縮毛矯正 / トリートメント</small></p>
+  <p class="say">髪質改善したら艶の出方が桁違いで、<br>自分の髪じゃないみたいに<br>ツルツルになりました。<small>20代後半のお客様｜縮毛矯正リタッチ＋髪質改善</small></p>
+  <p class="src">出典：HOT PEPPER Beauty 口コミ（抜粋）。個人の感想です。</p>
+ </section>
+
+ <section class="again" id="sec-again">
+  <div class="dl">
+   <span class="dl-k" data-offer-name>年末年始にご予約の方限定</span>
+   <p class="dl-d" data-offer-deadline>1月7日（木）23:59 予約受付まで</p>
+  </div>
+  <div class="pic"><img src="/qa/assets/v4-result-kuse.jpg" alt="縮毛矯正の仕上がり例" loading="lazy"></div>
+  <p class="vnote">※仕上がりには個人差があります</p>
+  <button type="button" class="cta" data-start-quiz>4問でおすすめを見る</button>
+  <a class="sublink" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="story_reservation" data-destination-type="reservation" data-coupon-id="CP00000011498303">診断せずにクーポンで予約する</a>
+ </section>
+
+ <section class="memo" id="sec-memo">
+  <h2 class="h">ご予約の前に</h2>
+  <ul>
+   <li>縮毛矯正は約3時間半・ロングは+¥1,100〜</li>
+   <li>担当はおまかせです。予約画面で<br>「vision・指名無し」を選んでください</li>
+  </ul>
+ </section>
+ <p class="foot">VISION TOKYO　渋谷区東1-27-6</p>
+</main>
+
+<!-- ===================== 診断 Q1〜Q4（選択肢・順番は今の / と同じ） ===================== -->
+<section class="phone q" id="screen-q1" data-screen="q1" data-kind="customer">
+ <div class="qtop"><div class="qnav"><span class="back" role="button" aria-label="戻る">‹</span><span class="n">1/4</span><span class="close" role="button" aria-label="閉じる">✕</span></div><div class="prog"><i class="on"></i><i></i><i></i><i></i></div></div>
+ <div class="qbody"><h2 class="q">いちばん気になるのは？</h2><div class="opts"><div class="opt"><span>くせ・広がり</span><span class="ring"></span></div><div class="opt"><span>パサつき・ツヤ不足</span><span class="ring"></span></div><div class="opt"><span>カラー・ブリーチ後の手触り</span><span class="ring"></span></div><div class="opt"><span>カット</span><span class="ring"></span></div><div class="opt soft"><span>まだ分からない</span><span class="ring"></span></div></div></div>
+ <div class="qfoot"><u>スキップ</u><u>やめて予約へ</u></div>
+</section>
+<section class="phone q" id="screen-q2" data-screen="q2" data-kind="customer">
+ <div class="qtop"><div class="qnav"><span class="back" role="button" aria-label="戻る">‹</span><span class="n">2/4</span><span class="close" role="button" aria-label="閉じる">✕</span></div><div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+ <div class="qbody"><h2 class="q">今の髪は？</h2><div class="opts"><div class="opt"><span>地毛のくせが気になる</span><span class="ring"></span></div><div class="opt"><span>カラーあり（ブリーチなし）</span><span class="ring"></span></div><div class="opt"><span>ブリーチ・ハイトーン</span><span class="ring"></span></div><div class="opt soft"><span>分からない</span><span class="ring"></span></div></div></div>
+ <div class="qfoot"><u>スキップ</u><u>やめて予約へ</u></div>
+</section>
+<section class="phone q" id="screen-q3" data-screen="q3" data-kind="customer">
+ <div class="qtop"><div class="qnav"><span class="back" role="button" aria-label="戻る">‹</span><span class="n">3/4</span><span class="close" role="button" aria-label="閉じる">✕</span></div><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+ <div class="qbody"><h2 class="q">縮毛矯正で、<br>気になることは？</h2><div class="opts"><div class="opt"><span>まっすぐすぎて不自然にならないか</span><span class="ring"></span></div><div class="opt"><span>傷み・手触り</span><span class="ring"></span></div><div class="opt"><span>時間・料金</span><span class="ring"></span></div><div class="opt soft"><span>はじめてで分からない</span><span class="ring"></span></div></div></div>
+ <div class="qfoot"><u>スキップ</u><u>やめて予約へ</u></div>
+</section>
+<section class="phone q" id="screen-q4" data-screen="q4" data-kind="customer">
+ <div class="qtop"><div class="qnav"><span class="back" role="button" aria-label="戻る">‹</span><span class="n">4/4</span><span class="close" role="button" aria-label="閉じる">✕</span></div><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+ <div class="qbody"><h2 class="q">どうなりたい？</h2><div class="opts"><div class="opt"><span>朝のブローを短くしたい</span><span class="ring"></span></div><div class="opt"><span>雨の日も広がりにくくしたい</span><span class="ring"></span></div><div class="opt"><span>くせはそのまま、ツヤと手触りがほしい</span><span class="ring"></span></div><div class="opt soft"><span>相談して決めたい</span><span class="ring"></span></div></div></div>
+ <div class="qfoot"><u>スキップ</u><u>やめて予約へ</u></div>
+</section>
+<section class="phone r loading" id="screen-loading" data-screen="loading" data-kind="customer"><div class="orb"><div></div></div><p>あなたに合うメニューを<br>選んでいます</p></section>
+
+<!-- ===================== 結果：髪質改善 ===================== -->
+<section class="phone r" id="screen-kaishitsu-result" data-screen="kaishitsu-result" data-kind="customer">
+ <div class="ab-result">
+  <div class="ab-head"><h2 class="ab-thanks">あなたへのおすすめ</h2><p class="ab-reply" data-thanks><span data-reply>気になることは、当日のカウンセリングでご相談ください。</span></p></div>
+  <section class="ab-main">
+   <div class="pic v4rv" data-kai-media><video src="/qa/assets/v4-result-bleach.mp4" poster="/qa/assets/v4-result-bleach.jpg" muted loop playsinline preload="none" data-v4-autoplay aria-label="髪質改善の仕上がり例"></video><span class="tag">仕上がり例</span><span class="kbn">※仕上がりには個人差があります</span></div>
+   <div class="ab-main-body">
+    <h2><span class="nb">髪質改善</span><span class="nb">トリートメント</span></h2>
+    <p class="ab-price"><span>¥9,900</span></p>
+    <p class="ab-cond">新規限定・約1時間半</p>
+    <p class="ab-warn">※髪質改善では、くせは伸びません。</p>
+    <a class="ab-primary" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011500377&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_reservation" data-destination-type="reservation" data-coupon-id="CP00000011500377">このクーポンで空きを見る</a>
+   </div>
+  </section>
+  <u class="tolink" data-goto="shuku-result">くせも伸ばしたい方は 縮毛矯正（¥25,000）を見る</u>
+
+  <h2 class="ab-other-title">他のクーポンもあります</h2>
+  <div class="cp-list">
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000010984537&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_list_cut_shuku" data-destination-type="reservation" data-coupon-id="CP00000010984537"><span class="cp-tag">増田限定</span><h3 class="cp-name">カット＋美髪縮毛矯正</h3><p class="cp-price">¥33,000<small>約3時間半</small></p><span class="cp-pill">選ぶ</span></a>
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011136562&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_list_bleach_cut" data-destination-type="reservation" data-coupon-id="CP00000011136562"><span class="cp-tag">増田限定</span><h3 class="cp-name">ブリーチ専用オリジナル<br>髪質改善+カット</h3><p class="cp-price">¥22,000<small>約2時間</small></p><span class="cp-pill">選ぶ</span></a>
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011198910&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_kaishitsu_list_kaishitsu_color" data-destination-type="reservation" data-coupon-id="CP00000011198910"><span class="cp-tag">ひゅう限定</span><h3 class="cp-name">髪質改善カラー</h3><p class="cp-price">¥15,000<small>約1時間半</small></p><span class="cp-pill">選ぶ</span></a>
+  </div>
+
+  <div class="ab-edit-row"><span class="edit" role="button">回答を変える</span><p class="link">診断を閉じてLPを見る</p></div>
+  <div class="ab-footer-note">
+   <span class="nb">※髪質改善トリートメント¥9,900：</span><span class="nb">新規限定・約1時間半・</span><span class="nb">ロング料金がかかる場合あり</span><br>
+   <span class="nb">※増田限定カット＋美髪縮毛矯正：</span><span class="nb">ロング+¥1,100〜</span><br>
+   <span class="nb">※診断は目安です。当日のカウンセリングで</span><span class="nb">変わることがあります</span>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 結果：縮毛矯正 ===================== -->
+<section class="phone r" id="screen-shuku-result" data-screen="shuku-result" data-kind="customer">
+ <div class="ab-result">
+  <div class="ab-head"><h2 class="ab-thanks">あなたへのおすすめ</h2><p class="ab-reply" data-thanks><span data-reply>気になることは、当日のカウンセリングでご相談ください。</span></p></div>
+  <section class="ab-main">
+   <div class="pic v4rv" data-shuku-media><video src="/qa/assets/v4-result-kuse.mp4" poster="/qa/assets/v4-result-kuse.jpg" muted loop playsinline preload="none" data-v4-autoplay aria-label="縮毛矯正の仕上がり"></video><span class="tag">おまかせ縮毛矯正</span><span class="kbn">※仕上がりには個人差があります</span></div>
+   <div class="ab-main-body">
+    <h2>縮毛矯正</h2>
+    <p class="ab-price"><span>¥25,000</span></p>
+    <p class="ab-cond">新規限定・約3時間半・ロング+¥1,100〜</p>
+    <div class="dl ticket inres" data-offer-benefit>
+     <span class="dl-k" data-offer-name>年末年始にご予約の方限定</span>
+     <p class="dl-d" data-offer-deadline>1月7日（木）23:59 予約受付まで</p>
+    </div>
+    <a class="ab-primary" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011498303&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_reservation" data-destination-type="reservation" data-coupon-id="CP00000011498303">このクーポンで空きを見る</a>
+    <p class="ab-staff">担当はおまかせ（予約画面で「vision・指名無し」を選択）</p>
+   </div>
+  </section>
+
+  <h2 class="ab-other-title">他のクーポンもあります</h2>
+  <div class="cp-list">
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011500377&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_kaishitsu" data-destination-type="reservation" data-coupon-id="CP00000011500377"><span class="cp-tag">新規限定</span><h3 class="cp-name">髪質改善トリートメント</h3><p class="cp-price">¥9,900<small>約1時間半</small></p><p class="cp-note">※髪質改善では、くせは伸びません。</p><span class="cp-pill">選ぶ</span></a>
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000010984537&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_cut_shuku" data-destination-type="reservation" data-coupon-id="CP00000010984537"><span class="cp-tag">増田限定</span><h3 class="cp-name">カット＋美髪縮毛矯正</h3><p class="cp-price">¥33,000<small>約3時間半</small></p><span class="cp-pill">選ぶ</span></a>
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011136562&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_bleach_cut" data-destination-type="reservation" data-coupon-id="CP00000011136562"><span class="cp-tag">増田限定</span><h3 class="cp-name">ブリーチ専用オリジナル<br>髪質改善+カット</h3><p class="cp-price">¥22,000<small>約2時間</small></p><span class="cp-pill">選ぶ</span></a>
+   <a class="cp" href="https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000800755&amp;couponId=CP00000011198910&amp;add=0&amp;addMenu=0&amp;rootCd=10" data-track-id="result_shuku_list_kaishitsu_color" data-destination-type="reservation" data-coupon-id="CP00000011198910"><span class="cp-tag">ひゅう限定</span><h3 class="cp-name">髪質改善カラー</h3><p class="cp-price">¥15,000<small>約1時間半</small></p><span class="cp-pill">選ぶ</span></a>
+  </div>
+
+  <div class="ab-edit-row"><span class="edit" role="button">回答を変える</span><p class="link">診断を閉じてLPを見る</p></div>
+  <div class="ab-footer-note">
+   <span class="nb">※縮毛矯正¥25,000：新規限定・約3時間半・</span><span class="nb">担当おまかせ・ロング+¥1,100〜・</span><span class="nb">他クーポン併用不可</span><span data-offer-benefit>・<span class="nb">1月7日（木）23:59までのご予約・</span><span class="nb">1月末までのご来店</span></span><br>
+   <span class="nb">※髪質改善トリートメント¥9,900：</span><span class="nb">新規限定・約1時間半・</span><span class="nb">ロング料金がかかる場合あり</span><br>
+   <span class="nb">※増田限定カット＋美髪縮毛矯正：</span><span class="nb">ロング+¥1,100〜</span><br>
+   <span class="nb">※診断は目安です。当日のカウンセリングで</span><span class="nb">変わることがあります</span>
+  </div>
+ </div>
+</section>
+
+</div><script>
+/* 案A本番: 1画面ずつ進む（計測は /vt-quiz-measure.js）。2026-11-25 改善1〜5。 */
+(function () {
+  "use strict";
+  var KEYS = { 1: "worry", 2: "hist", 3: "concern", 4: "goal" };
+  var ADVANCE_MS = 400;
+  var LOADING_MS = 800;
+  var answers = {};
+  var completed = false;
+  var timer = null;
+
+  function screens() {
+    return Array.prototype.slice.call(document.querySelectorAll("[data-screen][data-kind='customer']"));
+  }
+  function el(name) {
+    return document.querySelector('[data-screen="' + name + '"]');
+  }
+  function show(name) {
+    if (timer) { clearTimeout(timer); timer = null; }
+    screens().forEach(function (s) {
+      var on = s.getAttribute("data-screen") === name;
+      s.classList.toggle("is-on", on);
+      if (on) s.scrollTop = 0;
+    });
+    setReply(); /* 見本：特典枠は診断しなくても常に表示 */
+    try { window.scrollTo(0, 0); } catch (e) {}
+    /* 1画面表示では結果が縦に長いと IntersectionObserver(0.5) が発火しないことがあるため、表示時に計測を明示する（重複は vtQuiz 側で除外） */
+    if (window.vtQuiz) {
+      window.vtQuiz.screen(name);
+      if (name === "q1") window.vtQuiz.questionView();
+      if (name === "shuku-result") window.vtQuiz.reco("shuku");
+      if (name === "kaishitsu-result") window.vtQuiz.reco("kaishitsu");
+    }
+  }
+  function qOf(node) {
+    var s = node && node.closest && node.closest("[data-screen]");
+    var m = s && /^q([1-4])$/.exec(s.getAttribute("data-screen") || "");
+    return m ? Number(m[1]) : 0;
+  }
+  function recommend() {
+    var worry = answers.worry, goal = answers.goal;
+    if (goal === "gloss_keep_kuse") return "kaishitsu-result";
+    if (goal === "less_blow" || goal === "humidity") return "shuku-result";
+    if (worry === "kuse") return "shuku-result";
+    if (worry === "pasa" || worry === "bleach_texture" || worry === "cut") return "kaishitsu-result";
+    return "shuku-result";
+  }
+  var REPLY = {
+    natural_look: "乾かすだけで、自然なまっすぐに。ピンとしすぎる仕上がりにはしません。",
+    damage: "髪の毛1本1本の状態まで診断してから、薬を決めます。",
+    time_price: "約3時間30分・¥25,000（ロングは+¥1,100〜）。",
+    first_time: "当日のカウンセリングで、仕上がりを一緒に決めます。"
+  };
+  function setReply() {
+    var t = REPLY[answers.concern] || "気になることは、当日のカウンセリングでご相談ください。";
+    document.querySelectorAll("[data-reply]").forEach(function (n) { n.textContent = (n.closest && n.closest("#screen-kaishitsu-result")) ? "気になることは、当日のカウンセリングでご相談ください。" : t; });
+    document.querySelectorAll("[data-thanks]").forEach(function (n) { n.style.display = completed ? "" : "none"; });
+  }
+  function goResult() {
+    completed = true;
+    show("loading");
+    timer = setTimeout(function () { show(recommend()); }, LOADING_MS);
+  }
+  function afterQuestion(q) {
+    if (q < 4) show("q" + (q + 1));
+    else goResult();
+  }
+  function selectOpt(scr, opt) {
+    scr.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("sel"); });
+    opt.classList.add("sel");
+    var q = qOf(scr);
+    var opts = Array.prototype.slice.call(scr.querySelectorAll(".opt"));
+    var codes = window.vtQuiz ? null : null;
+    /* answer codes come from vtQuiz; we also keep a local copy for routing */
+    var map = {
+      1: ["kuse", "pasa", "bleach_texture", "cut", "unknown"],
+      2: ["natural_kuse", "color", "bleach", "unknown"],
+      3: ["natural_look", "damage", "time_price", "first_time"],
+      4: ["less_blow", "humidity", "gloss_keep_kuse", "consult"]
+    };
+    var code = (map[q] || [])[opts.indexOf(opt)];
+    if (code) answers[KEYS[q]] = code;
+    timer = setTimeout(function () { afterQuestion(q); }, ADVANCE_MS);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var scr = t.closest && t.closest("[data-screen]");
+    var name = scr ? scr.getAttribute("data-screen") : "";
+
+    if (t.closest && t.closest("a[data-track-id]")) return; /* measure JS handles HPB */
+
+    var opt = t.closest && t.closest(".opt");
+    if (opt && /^q[1-4]$/.test(name)) {
+      ev.preventDefault();
+      selectOpt(scr, opt);
+      return;
+    }
+    var back = t.closest && t.closest(".qnav .back");
+    if (back) {
+      ev.preventDefault();
+      var q = qOf(scr);
+      show(q <= 1 ? "hero" : "q" + (q - 1));
+      return;
+    }
+    var close = t.closest && t.closest(".qnav .close");
+    if (close) {
+      ev.preventDefault();
+      if (window.vtQuiz) window.vtQuiz.exit(qOf(scr) || 0);
+      show("hero");
+      return;
+    }
+    var edit = t.closest && t.closest(".edit");
+    if (edit) {
+      ev.preventDefault();
+      show("q1");
+      return;
+    }
+    var link = t.closest && t.closest(".link");
+    if (link && (link.textContent || "").indexOf("診断を閉じて") >= 0) {
+      ev.preventDefault();
+      show("hero");
+      return;
+    }
+    var u = t.closest && t.closest("u, .skip, .cta");
+    if (!u) return;
+    var label = (u.textContent || "").trim();
+    if (t.closest && t.closest("[data-start-quiz]")) {
+      ev.preventDefault();
+      show("q1");
+      return;
+    }
+    var go = t.closest && t.closest("[data-goto]");
+    if (go) { ev.preventDefault(); show(go.getAttribute("data-goto")); return; }
+    if (name === "hero" && label.indexOf("診断をはじめる") >= 0) {
+      ev.preventDefault();
+      show("q1");
+      return;
+    }
+    if (name === "hero" && label.indexOf("診断せず予約") >= 0) {
+      ev.preventDefault();
+      completed = false;
+      show("shuku-result");
+      return;
+    }
+    var q = qOf(scr);
+    if (q && label === "スキップ") {
+      ev.preventDefault();
+      answers[KEYS[q]] = "skip";
+      timer = setTimeout(function () { afterQuestion(q); }, ADVANCE_MS);
+      return;
+    }
+    if (q && label.indexOf("やめて予約へ") >= 0) {
+      ev.preventDefault();
+      completed = false;
+      show("shuku-result");
+      return;
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { show("hero"); });
+  } else show("hero");
+})();
+</script>
+<script>
+/* 広告ごとの見出し（utm_content 完全一致）。合わない・無いときは A/B 共通の default。src/ad_copy.json から生成。Aのみ：ブリーチ系コードは見出しをくせ毛向け（o_an4_bleacha_v3sと同じ）に固定（2026-11-29 v7.2）。 */
+(function () {
+  var C = {"d": {"kicker": "乾かすだけ", "h1": "アイロンいらずの<em>サラサラ髪へ</em>"}, "m": {"o_an4_bleacha_v3s": {"kicker": "くせ毛で悩む方へ", "h1": "うねる髪を、<em>まとまる髪へ。</em>"}, "o_an4_irona_v3s": {"kicker": "くせ毛で悩む方へ", "h1": "うねる髪を、<em>まとまる髪へ。</em>"}, "o_an4_ironb_v3s": {"kicker": "くせ毛で悩む方へ", "h1": "うねる髪を、<em>まとまる髪へ。</em>"}, "o_an4_bleachb_v3s": {"kicker": "くせ毛で悩む方へ・ブリーチ毛の方も", "h1": "ブリーチ毛のくせも、<em>髪を見てご案内。</em>"}, "o_an4_blonde_a_v1": {"kicker": "ダメージ・ブリーチ毛で悩む方へ", "h1": "ブリーチ毛のツヤ、<em>髪を見てご相談を。</em>"}, "o_an4_blonde_b_v1": {"kicker": "ダメージ・ブリーチ毛で悩む方へ", "h1": "ブリーチ毛のツヤ、<em>髪を見てご相談を。</em>"}, "o_bls3_v1": {"kicker": "ブリーチを重ねた髪の方へ", "h1": "ブリーチ3回の髪も、<em>まずはご相談を。</em>"}, "o_hightone3y_v1": {"kicker": "ハイトーンを続けている方へ", "h1": "ブリーチを重ねた髪も、<em>まずはご相談を。</em>"}, "o_gal_v1": {"kicker": "ホワイトブリーチ・ロングの方へ", "h1": "ロングのブリーチ毛も、<em>髪を見てご案内。</em>"}, "o_gal_hyu_v1": {"kicker": "ハイトーン・ロングの方へ", "h1": "ロングのブリーチ毛も、<em>髪を見てご案内。</em>"}, "o_bls_hyu_v1": {"kicker": "ブリーチ毛のパサつきが気になる方へ", "h1": "パサつく髪も、<em>まずはご相談を。</em>"}}};
+  var key = (new URLSearchParams(location.search).get("utm_content") || "").trim().toLowerCase();
+  var c = Object.prototype.hasOwnProperty.call(C.m, key) ? C.m[key] : C.d;
+  var BLEACH = ["o_an4_bleachb_v3s","o_an4_blonde_a_v1","o_an4_blonde_b_v1","o_bls3_v1","o_hightone3y_v1","o_gal_v1","o_gal_hyu_v1","o_bls_hyu_v1"];
+  if (BLEACH.indexOf(key) >= 0) c = C.m["o_an4_bleacha_v3s"] || C.d;
+  var k = document.querySelector("[data-ad-kicker]"), h = document.querySelector("[data-ad-h1]");
+  if (k) k.textContent = c.kicker;
+  if (h) h.innerHTML = c.h1;
+  document.documentElement.setAttribute("data-ad-copy", Object.prototype.hasOwnProperty.call(C.m, key) ? key : "default");
+})();
+</script>
+<script src="/vt-quiz-measure.js"></script>
+<script>
+/* v4：最初の画面のQ1・動画の再生計測。期限表示は vt-seasonal-offer が担当 */
+(function(){
+  document.addEventListener("click",function(ev){
+    var b=ev.target&&ev.target.closest&&ev.target.closest(".v4o");
+    if(!b)return;
+    ev.preventDefault();
+    b.classList.add("on");
+    var i=Number(b.getAttribute("data-i"));
+    var st=document.querySelector("#screen-hero [data-v4-hidden]");
+    if(st)st.click();
+    setTimeout(function(){
+      b.classList.remove("on");
+      var o=document.querySelectorAll("#screen-q1 .opt")[i];
+      if(o)o.click();
+    },80);
+  });
+  /* 結果画面の動画は、結果が出てから読み込んで再生 */
+  document.addEventListener("click",function(){setTimeout(function(){
+    document.querySelectorAll(".phone.r.is-on video[data-v4-autoplay]").forEach(function(v){if(v.paused){try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}});
+  },1400)},true);
+  /* ブリーチと答えた人には、縮毛の結果画面もブリーチ毛の動画に（動画があるときだけ） */
+  var BV=true;
+  if(BV){document.addEventListener("click",function(){setTimeout(function(){
+    var s2=document.querySelector("#screen-q2 .opt.sel"),s1=document.querySelector("#screen-q1 .opt.sel");
+    var isB=(s2&&/ブリーチ/.test(s2.textContent))||(s1&&/ブリーチ/.test(s1.textContent));
+    var m=document.querySelector("[data-shuku-media]");if(!m)return;
+    var v=m.querySelector("video");if(!v)return;
+    var want=isB?"/qa/assets/v4-result-bleach.mp4":"/qa/assets/v4-result-kuse.mp4";
+    if(v.getAttribute("src")!==want){v.setAttribute("poster",want.replace(".mp4",".jpg"));v.setAttribute("src",want);try{v.load();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+      var tg=m.querySelector(".tag");if(tg)tg.textContent=isB?"ブリーチ毛の縮毛矯正":"おまかせ縮毛矯正";}
+  },450)},true);}
+})();
+</script>
+<script id="vt-seasonal-offer">
+/* 期間限定特典の共通差し替え枠。時刻はJST。endはその時刻を含まない。
+   approved=false の期間は表示せず、特典なしの通年表示にする。
+   特典内容・価格・HPBクーポンの有効期限は、公開前に本人確認が必要。 */
+(function(){
+  var OFFERS=[
+  {
+    "id": "ny_20270107",
+    "name": "年末年始にご予約の方限定",
+    "start": "2026-12-29T00:00:00+09:00",
+    "end": "2027-01-08T00:00:00+09:00",
+    "deadline": "1月7日（木）23:59 予約受付まで",
+    "approved": true,
+    "coupon": "CP00000011498303"
+  },
+  {
+    "id": "shun_20270117",
+    "name": "新春クーポン",
+    "start": "2027-01-08T00:00:00+09:00",
+    "end": "2027-01-18T00:00:00+09:00",
+    "deadline": "1月17日（日）23:59 予約まで",
+    "approved": false,
+    "coupon": "CP00000011498303"
+  },
+  {
+    "id": "jan_late_20270131",
+    "name": "1月後半限定",
+    "start": "2027-01-18T00:00:00+09:00",
+    "end": "2027-02-01T00:00:00+09:00",
+    "deadline": "1月31日（日）23:59 予約まで",
+    "approved": false,
+    "coupon": "CP00000011498303"
+  },
+  {
+    "id": "feb_20270214",
+    "name": "2月前半限定",
+    "start": "2027-02-01T00:00:00+09:00",
+    "end": "2027-02-15T00:00:00+09:00",
+    "deadline": "2月14日（日）23:59 予約まで",
+    "approved": false,
+    "coupon": "CP00000011498303"
+  }
+];
+  function current(now){
+    for(var i=0;i<OFFERS.length;i++){
+      var o=OFFERS[i];
+      if(o.approved && now>=Date.parse(o.start) && now<Date.parse(o.end)) return o;
+    }
+    return null;
+  }
+  function set(sel,text){
+    document.querySelectorAll(sel).forEach(function(e){e.textContent=text;});
+  }
+  function render(){
+    var o=current(Date.now());
+    window.__vtSeasonalOffer=o?{id:o.id,name:o.name,coupon:o.coupon}: {id:"none",name:"",coupon:""};
+    set("[data-offer-name]",o?o.name:"渋谷の縮毛矯正×髪質改善");
+    set("[data-offer-deadline]",o?o.deadline:"");
+    document.querySelectorAll("[data-offer-result]").forEach(function(e){if(o){e.textContent=o.name+"｜"+o.deadline;e.appendChild(document.createElement("br"));e.appendChild(document.createTextNode("料金と時間の追加なし"));}else{e.textContent="料金・内容は予約画面でご確認ください";}});
+    document.querySelectorAll("[data-offer-benefit]").forEach(function(e){e.style.display=o?"":"none";});
+    document.querySelectorAll("[data-offer-fallback]").forEach(function(e){e.style.display=o?"none":"";});
+    document.querySelectorAll("[data-offer-cta]").forEach(function(e){
+      if(!e.hasAttribute("data-offer-original"))e.setAttribute("data-offer-original",e.innerHTML);
+      if(o)e.innerHTML=e.getAttribute("data-offer-original");
+      else e.textContent="タップだけで診断をはじめる";
+    });
+    document.querySelectorAll("[data-offer-coupon]").forEach(function(e){
+      if(!e.hasAttribute("data-offer-original"))e.setAttribute("data-offer-original",e.textContent);
+      e.textContent=o?(e.getAttribute("data-offer-original")):"ホットペッパーで予約内容をご確認ください";
+    });
+    if(o && o.coupon){
+      document.querySelectorAll('a[data-coupon-id]').forEach(function(a){
+        var original=a.getAttribute("data-offer-original-coupon")||a.getAttribute("data-coupon-id");
+        a.setAttribute("data-offer-original-coupon",original);
+        if(original!=="CP00000011498303")return;
+        var u=new URL(a.href);
+        u.searchParams.set("couponId",o.coupon);
+        a.href=u.toString();
+        a.setAttribute("data-coupon-id",o.coupon);
+      });
+    }
+    var ns=document.querySelectorAll("[data-v4cd]");
+    ns.forEach(function(n){
+      var box=n.parentNode;
+      if(!o){box.style.display="none";return;}
+      box.style.display="";
+      var s=Math.max(0,Math.floor((Date.parse(o.end)-Date.now())/1000));
+      var d=Math.floor(s/86400);s%=86400;
+      var h=Math.floor(s/3600);s%=3600;
+      var m=Math.floor(s/60);
+      n.textContent=d+"日 "+h+"時間 "+m+"分";
+    });
+  }
+  window.vtRenderSeasonalOffer=render;
+  render();
+  setInterval(render,1000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)render();});
+  addEventListener("pageshow",render);
+})();
+</script>
+<style id="vt-seasonal-offer-css">
+[data-offer-name],[data-offer-deadline],[data-offer-result]{text-align:center}
+#gift > p.vt-offer-deadline{text-align:center}
+.vt-offer-deadline{font-size:13px;font-weight:700;margin:4px 0;color:#8e3d59}
+#gift > .v4gift{margin-top:16px}
+</style>
+</body></html>
