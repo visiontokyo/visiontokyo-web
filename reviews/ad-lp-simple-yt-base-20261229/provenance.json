@@ -2,12 +2,13 @@
   "model": "claude-opus",
   "generator": "claude-opus-5-5",
   "run_tag": "opus-20261229-ad-lp-simple-yt-base",
-  "generated_at_jst": "2026-12-29T11:50:30+09:00",
+  "generated_at_jst": "2026-12-29T11:55:54+09:00",
   "branch": "feat/ad-lp-simple-yt-base",
   "hypothesis": "Meta広告LP（/）を、/yt/ の構成を土台に広告特典の帯・特典チケット・かんたん3ステップを外したシンプル版（B案 AD_LP_SIMPLE_YT_V1）にすると、文字が減って予約の迷いが減り、HPBクリック率が上がる。1テストに1テーマとするため、結果画面に他のクーポン一覧は載せず、HPB導線は今の / と同じ4つだけ。",
   "files": {
-    "apps/lp/b/index.html": "22bc0b191c31d926e7bb9ba49a0bbcc52f20d28c22e61bb1aee086b941e7e6b4",
-    "ab/variants/meta_simple_yt_base/variant.json": "8e5dcb052a6638134e30e8ab21ed8e6e04934900acd779c0a3f028d1b38de048"
+    "apps/lp/b/index.html": "79ad3fe17ff7ca6f5ddd4aff1d64b96c3e35e6e5603b1b94e8beaa7aded853b5",
+    "ab/variants/meta_simple_yt_base/variant.json": "e8e8a71a92b21c79c493394684d08e607c51cb15af947cd43d3d8688c689a18d",
+    "tests/test_lp_b_seasonal_offer.py": "f6bfdfb64ceedd490e81db459a55dd48de56af2e9403fea36db532c16c1f44fd"
   },
   "grok_manual_edits": 0,
   "author_self_check": {
@@ -19,5 +20,6 @@
     "event_sequence_matches_arm_a": true,
     "note": "制作者の自己確認。正式な品質チェック（qc.json）は品質チェック担当が作成する。"
   },
-  "first_view_note": "FV の AFTER を動画から /yt/ と同じ静止画に変更し、/yt/ の top:-159px から5px下げた top:-154px で左右の頭頂をそろえた（390×844・375×667 とも差0.34px）。"
+  "first_view_note": "FV の AFTER を動画から /yt/ と同じ静止画に変更し、/yt/ の top:-159px から5px下げた top:-154px で左右の頭頂をそろえた（390×844・375×667 とも差0.34px）。",
+  "link_note": "髪質改善の結果から縮毛矯正の結果へ移るリンクを削除（今の / では動かない導線のため、A と導線をそろえる）。"
 }
